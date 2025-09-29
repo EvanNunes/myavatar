@@ -38,6 +38,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $photoProfil = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $mailHash = null;
+
+    #[ORM\Column]
+    private ?bool $masquer = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -128,6 +134,30 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPhotoProfil(?string $photoProfil): static
     {
         $this->photoProfil = $photoProfil;
+
+        return $this;
+    }
+
+    public function getMailHash(): ?string
+    {
+        return $this->mailHash;
+    }
+
+    public function setMailHash(string $mailHash): static
+    {
+        $this->mailHash = $mailHash;
+
+        return $this;
+    }
+
+    public function isMasquer(): ?bool
+    {
+        return $this->masquer;
+    }
+
+    public function setMasquer(bool $masquer): static
+    {
+        $this->masquer = $masquer;
 
         return $this;
     }

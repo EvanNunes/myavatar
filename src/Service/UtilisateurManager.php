@@ -1,0 +1,61 @@
+<?php
+namespace App\Service;
+
+use App\Entity\Utilisateur;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+class UtilisateurManager implements UtilisateurManagerInterface
+{
+
+    public function __construct(
+        #[Autowire('%dossier_photo_profil%')] private string $dossierPhotoProfil,
+        private UserPasswordHasherInterface $passwordHasher,
+        //Injection du paramètre dossier_photo_profil
+        //Injection du service UserPasswordHasherInterface
+    ){}
+
+    /**
+     * Chiffre le mot de passe puis l'affecte au champ correspondant dans la classe de l'utilisateur
+     */
+    private function chiffrerMotDePasse(Utilisateur $utilisateur, ?string $plainPassword) : void {
+        $hashed = $this->passwordHasher->hashPassword($utilisateur, $plainPassword);
+        $utilisateur->setPassword($hashed);
+    }
+
+    /**
+     * Sauvegarde l'image de profil dans le dossier de destination puis affecte son nom au champ correspondant dans la classe de l'utilisateur
+     */
+    private function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void {
+        if($fichierPhotoProfil != null) {
+            $fileName = uniqid($utilisateur->getLogin()) . '.' . $fichierPhotoProfil->guessExtension();
+            $fichierPhotoProfil->move($this->dossierPhotoProfil, $fileName);
+            $utilisateur->setPhotoProfil($fileName);
+            //On configure le nom de l'image à sauvegarder
+            //On la déplace vers son dossier de destination
+            //On met à jour l'attribut "nomPhotoProfil" de l'utilisateur
+        }
+    }
+
+    private function chiffrerMail(Utilisateur $utilisateur) : void
+    {
+        $mailHash = $this->passwordHasher->hashPassword($utilisateur, $utilisateur->getAdresseEmail());
+        $utilisateur->setMailHash($mailHash);
+    }
+
+    private function initialiserMasquer(Utilisateur $utilisateur) : void{
+        $utilisateur->setMasquer(true);
+    }
+
+    /**
+     * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
+     */
+    public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?UploadedFile $fichierPhotoProfil) : void {
+        $this->chiffrerMotDePasse($utilisateur, $plainPassword);
+        $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
+        $this->chiffrerMail($utilisateur);
+        $this->initialiserMasquer($utilisateur);
+    }
+
+}

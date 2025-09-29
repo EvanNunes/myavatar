@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Utilisateur;
+use App\Form\UtilisateurType;
+use App\Service\FlashMessageHelperInterface;
+use App\Service\UtilisateurManagerInterface;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class UtilisateurController extends AbstractController
+{
+    #[Route('/utilisateur', name: 'app_utilisateur')]
+    public function index(): Response
+    {
+        return $this->render('utilisateur/index.html.twig', [
+            'controller_name' => 'UtilisateurController',
+        ]);
+    }
+
+    #[Route('/inscription', name: 'inscription', methods: ['GET', 'POST'])]
+    public function inscription(Request $request, UtilisateurManagerInterface $utilisateurManager, EntityManagerInterface $entityManager, FlashMessageHelperInterface $flashMessageHelper): Response
+    {
+        /*if ($this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('app_utilisateur');
+        }*/
+
+        $utilisateur = new Utilisateur();
+        $form = $this->createForm(UtilisateurType::class, $utilisateur, [
+            'method' => 'POST',
+            'action' => $this->generateUrl('inscription'),
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $utilisateurManager->processNewUtilisateur($utilisateur, $form->get('plainPassword')->getData(), $form->get('fichierPhotoProfil')->getData());
+            $entityManager->persist($utilisateur);
+            $entityManager->flush();
+            $this->addFlash('success', "Inscription réussie !");
+            return $this->redirectToRoute('app_profil');
+        }
+        $flashMessageHelper->addFormErrorsAsFlash($form);
+
+        return $this->render("utilisateur/inscription.html.twig", ["success" => "success",
+            "formulaireUtilisateur" => $form]);
+
+    }
+}
+
+
+
+
+
+
+
+
+
