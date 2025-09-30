@@ -2,6 +2,7 @@
 namespace App\Service;
 
 use App\Entity\Utilisateur;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -12,6 +13,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
     public function __construct(
         #[Autowire('%dossier_photo_profil%')] private string $dossierPhotoProfil,
         private UserPasswordHasherInterface $passwordHasher,
+        private EntityManagerInterface $entityManager,
         //Injection du paramètre dossier_photo_profil
         //Injection du service UserPasswordHasherInterface
     ){}
@@ -56,6 +58,17 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
         $this->chiffrerMail($utilisateur);
         $this->initialiserMasquer($utilisateur);
+    }
+
+
+    public function loginExists(string $login): bool
+    {
+        return (bool) $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['login' => $login]);
+    }
+
+    public function emailExists(string $email): bool
+    {
+        return (bool) $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['adresseEmail' => $email]);
     }
 
 }

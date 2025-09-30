@@ -1,7 +1,7 @@
 {% extends "base.html.twig" %}
 {% block titre %}Inscription{% endblock %}
 {% block body %}
-
+    <script defer type="text/javascript" src="{{ asset("js/utilisateurCheck.js") }}"></script>
     <main class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-6">
@@ -20,6 +20,7 @@
                             <p class="form-text small">Entre 4 et 20 caractères</p>
                             <!-- Affichage de l'input du login -->
                             {{ form_widget(formulaireUtilisateur.login) }}
+                            <div id="login-feedback" class="form-text text-danger"></div>
                         </div>
 
                         <div class="mb-3">
@@ -35,6 +36,7 @@
                             {{ form_label(formulaireUtilisateur.adresseEmail) }}
                             <!-- Affichage de l'input de l'adresse email -->
                             {{ form_widget(formulaireUtilisateur.adresseEmail) }}
+                            <div id="email-feedback" class="form-text text-danger"></div>
                         </div>
 
                         <div class="mb-3">
