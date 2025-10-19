@@ -34,7 +34,14 @@ class UtilisateurType extends AbstractType
                         maxMessage: "Le login doit contenir au maximum 20 caractères."
                     )
                 ],
-                "attr" => ['minlength' => 4, 'maxlength' => 20]
+                "attr" => [
+                    'minlength' => 4, 'maxlength' => 20,
+                    'class' => 'form-control',
+                    'placeholder' => 'Entrez votre login'
+                    ],
+                "label_attr" => [
+                    'class' => 'form-label',
+                ]
             ])
 
             // Champ adresse email
@@ -45,7 +52,15 @@ class UtilisateurType extends AbstractType
                     new Email([
                         "message" => "L’adresse email '{{ value }}' n’est pas valide."
                     ])
+                ],
+                "attr" => [
+                    'class' => 'form-control',
+                    'placeholder' => 'patate@exemple.com'
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
                 ]
+
             ])
 
             // Champ mot de passe (non mappé)
@@ -69,9 +84,14 @@ class UtilisateurType extends AbstractType
                 "attr" => [
                     'minlength' => 8,
                     'maxlength' => 30,
-                    'pattern' => '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\w\W]{8,30}$'
+                    'pattern' => '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d\w\W]{8,30}$',
+                    'class' => 'form-control',
+                    'placeholder' => 'Entrez votre Mot de passe'
                 ],
-                "label" => "Mot de passe"
+                "label" => "Mot de passe",
+                "label_attr" => [
+                    'class' => 'form-label',
+                ]
             ])
 
             // Champ fichier photo profil (non mappé)
@@ -87,9 +107,11 @@ class UtilisateurType extends AbstractType
                     ])
                 ],
                 "attr" => [
-                    'accept' => '.jpg,.jpeg,.png' // <-- gère accept côté client
+                    'accept' => '.jpg,.jpeg,.png', // <-- gère accept côté client
+                    'class' => 'form-control'
+
                 ]
-                , "label" => "Photo de profil"
+                , "label" => "Photo de profil "
 
 
             ])
