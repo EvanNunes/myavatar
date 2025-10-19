@@ -54,7 +54,7 @@ class UtilisateurType extends AbstractType
                     ])
                 ],
                 "attr" => [
-                    'class' => 'form-control',
+                    'class' => 'form-control is-invalid',
                     'placeholder' => 'patate@exemple.com'
                 ],
                 "label_attr" => [
