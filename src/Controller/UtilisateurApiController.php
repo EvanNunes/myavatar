@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Service\UtilisateurManagerInterface;
+use App\Service\Interface\UtilisateurManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service;
+namespace App\Service\Interface;
 
 use App\Entity\Utilisateur;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
