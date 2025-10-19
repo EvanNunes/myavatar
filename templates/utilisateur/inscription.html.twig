@@ -23,6 +23,8 @@
                         {{ form_widget(formulaireUtilisateur.login, {'attr': {'class': 'form-control'}}) }}
                     </div>
                     <small class="text-body-secondary">Entre 4 et 20 caractères</small>
+                    <div id="login-feedback" class="form-text text-danger"></div>
+
                 </div>
 
                 <div class="mb-3">
@@ -34,6 +36,7 @@
                 <div class="mb-3">
                     {{ form_label(formulaireUtilisateur.adresseEmail, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
                     {{ form_widget(formulaireUtilisateur.adresseEmail, {'attr': {'class': 'form-control'}}) }}
+                    <div id="email-feedback" class="form-text text-danger"></div>
                 </div>
 
                 <div class="mb-3">
