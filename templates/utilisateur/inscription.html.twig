@@ -1,0 +1,62 @@
+{% extends "base.html.twig" %}
+{% block titre %}Inscription{% endblock %}
+{% block body %}
+    <script defer type="text/javascript" src="{{ asset("js/utilisateurCheck.js") }}"></script>
+    <main class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow-lg border-0 rounded-3">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h3>Inscription</h3>
+                    </div>
+                    <div class="card-body p-4">
+
+                        {{ form_start(formulaireUtilisateur, {'attr': {'class': 'center basic-form'}}) }}
+
+                        <div class="mb-3">
+                            <!-- Affichage du label "Login" -->
+                            {{ form_label(formulaireUtilisateur.login) }}
+                            <p class="form-text small">Entre 4 et 20 caractères</p>
+                            <!-- Affichage de l'input du login -->
+                            {{ form_widget(formulaireUtilisateur.login) }}
+                            <div id="login-feedback" class="form-text text-danger"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- Affichage du label "Mot de passe" -->
+                            {{ form_label(formulaireUtilisateur.plainPassword) }}
+                            <p class="form-text small">Entre 8 et 30 caractères, au moins une minuscule, une majuscule et un nombre</p>
+                            <!-- Affichage de l'input du mot de passe -->
+                            {{ form_widget(formulaireUtilisateur.plainPassword) }}
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- Affichage du label "Adresse mail" -->
+                            {{ form_label(formulaireUtilisateur.adresseEmail) }}
+                            <!-- Affichage de l'input de l'adresse email -->
+                            {{ form_widget(formulaireUtilisateur.adresseEmail) }}
+                            <div id="email-feedback" class="form-text text-danger"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(formulaireUtilisateur.fichierPhotoProfil) }}
+                            <!-- Affichage de l'input de la photo de profil (required : '', car non obligatoire...) -->
+                            {{ form_widget(formulaireUtilisateur.fichierPhotoProfil, {'required' : '', 'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+                        </div>
+
+                        <div class="d-grid">
+                            {{ form_widget(formulaireUtilisateur.inscription, {'attr': {'class': 'btn btn-primary btn-lg'}}) }}
+                        </div>
+
+                        {{ form_rest(formulaireUtilisateur) }}
+                        {{ form_end(formulaireUtilisateur) }}
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+{% endblock %}
