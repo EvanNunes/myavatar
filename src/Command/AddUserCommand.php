@@ -12,6 +12,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 #[AsCommand(
     name: 'add:user',
@@ -20,7 +21,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class AddUserCommand extends Command
 {
     public function __construct(private EntityManagerInterface $entityManager,
-                                private UtilisateurManagerInterface $utilisateurManager
+                                private UtilisateurManagerInterface $utilisateurManager,
+                                private ParameterBagInterface $parameterBag
     )
     {
         parent::__construct();
@@ -32,7 +34,7 @@ class AddUserCommand extends Command
             ->addArgument('login', InputArgument::OPTIONAL, 'le login (unique) de l\'utilisateur')
             ->addArgument('password', InputArgument::OPTIONAL, 'le mot de passe de l\'utilisateur')
             ->addArgument('adresseEmail', InputArgument::OPTIONAL, 'l\'adresse mail (unique) de l\'utilisateur')
-            ->addArgument('roles', InputArgument::OPTIONAL /*| InputArgument::IS_ARRAY*/, 'les roles de l\'utilisateur, (utilisez la syntaxe: ROLE_X)')
+            ->addArgument('role', InputArgument::OPTIONAL, 'le rôle de l\'utilisateur, (utilisez la syntaxe: ROLE_X)')
         ;
     }
 
@@ -42,7 +44,7 @@ class AddUserCommand extends Command
         $login = $input->getArgument('login');
         $password = $input->getArgument('password');
         $adresseEmail = $input->getArgument('adresseEmail');
-        $roles = $input->getArgument('roles');
+        $role = $input->getArgument('role');
 
 
         if (!$login) {
@@ -78,15 +80,15 @@ class AddUserCommand extends Command
             $adresseEmail = $io->askQuestion($question);
         }
 
-        if (!$roles) {
-            $nomRole = $io->choice('Quel rôle pour l\'utilisateur ?', ['ROLE_USER', 'ROLE_ADMIN'], 'ROLE_USER'); //obtention dynamique des rôles ?
-            $roles = [$nomRole];
+        if (!$role) {
+            $nomRole = $io->choice('Quel rôle pour l\'utilisateur ?', $this->parameterBag->get('app_roles'), 'ROLE_USER');
+            $role = [$nomRole];
         }
 
         $usr = new Utilisateur();
         $usr->setLogin($login);
         $usr->setAdresseEmail($adresseEmail);
-        $usr->setRoles($roles);
+        $usr->setRoles($role);
 
         $this->utilisateurManager->processNewUtilisateur($usr, $password, null);
         $this->entityManager->persist($usr);
