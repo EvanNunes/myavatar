@@ -47,7 +47,7 @@ class AddUserCommand extends Command
         $role = $input->getArgument('role');
 
 
-        if (!$login) {
+        if (!$login || $this->utilisateurManager->loginExists($login)) {
             $question = new Question('Quel login (unique) pour l\'utilisateur ?');
             $question->setValidator(function ($answer) {
                 $this->checkIfEmpty($answer);
@@ -68,7 +68,7 @@ class AddUserCommand extends Command
             $password = $io->askQuestion($question);
         }
 
-        if (!$adresseEmail) {
+        if (!$adresseEmail || $this->utilisateurManager->emailExists($adresseEmail)) {
             $question = new Question('Quelle adresse mail (unique) pour l\'utilisateur ?');
             $question->setValidator(function ($answer) {
                 $this->checkIfEmpty($answer);
@@ -81,14 +81,13 @@ class AddUserCommand extends Command
         }
 
         if (!$role) {
-            $nomRole = $io->choice('Quel rôle pour l\'utilisateur ?', $this->parameterBag->get('app_roles'), 'ROLE_USER');
-            $role = [$nomRole];
+            $role = $io->choice('Quel rôle pour l\'utilisateur ?', $this->parameterBag->get('app_roles'), 'ROLE_USER');
         }
 
         $usr = new Utilisateur();
         $usr->setLogin($login);
         $usr->setAdresseEmail($adresseEmail);
-        $usr->setRoles($role);
+        $usr->setRoles([$role]);
 
         $this->utilisateurManager->processNewUtilisateur($usr, $password, null);
         $this->entityManager->persist($usr);
