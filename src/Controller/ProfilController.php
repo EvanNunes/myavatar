@@ -12,7 +12,40 @@ final class ProfilController extends AbstractController
     public function index(): Response
     {
         return $this->render('profil/index.html.twig', [
-            'controller_name' => 'ProfilController',
+            'sidebar' => 'base',
+        ]);
+    }
+
+
+    #[Route('/profil/about', name: 'about')]
+    public function about(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'propos',
+        ]);
+    }
+
+    #[Route('/profil/link', name: 'link')]
+    public function link(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'liens',
+        ]);
+    }
+
+    #[Route('/profil/link/add', name: 'add_link')]
+    public function add_link(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'addliens',
+        ]);
+    }
+
+    #[Route('/profil/link/modify', name: 'modif_link')]
+    public function modif_link(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'modifliens',
         ]);
     }
 }

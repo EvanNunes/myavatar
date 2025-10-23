@@ -3,47 +3,9 @@
         style="width: 280px"
 >
     <hr />
-    <ul class="nav nav-pills flex-column mb-auto mt-4" >
-        <li class="nav-item">
-            <a href="#" class="nav-link active" aria-current="page">
-                <svg
-                        class="bi pe-none me-2"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                >
-                    <use xlink:href="#home"></use>
-                </svg>
-                Avatars
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg
-                        class="bi pe-none me-2"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                >
-                    <use xlink:href="#person"></use>
-                </svg>
-                A propos
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg
-                        class="bi pe-none me-2"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                >
-                    <use xlink:href="#link"></use>
-                </svg>
-                Liens
-            </a>
-        </li>
-    </ul>
+
+    {{ include('profil/sidebar/' ~ type ~ '.html.twig') }}
+
     <hr />
     <div class="dropdown">
         <a

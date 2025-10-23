@@ -7,7 +7,7 @@
 
     <main class="d-flex flex-nowrap" style="background-color: #fff4fa">
         {% include('base/navbar.html.twig') %}
-        {% include('profil/sidebar/propos.html.twig') %}
+        {% include 'profil/sidebar/basesidebar.html.twig' with {'type': sidebar} %}
 
 
         <div class="b-example-divider b-example-vr"></div>

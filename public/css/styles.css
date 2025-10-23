@@ -289,3 +289,7 @@ body {
 }
 
 
+.hover-li:hover{
+    background-color: #232e33;
+    border-radius: 10px;
+}
