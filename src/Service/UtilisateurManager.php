@@ -72,4 +72,16 @@ class UtilisateurManager implements UtilisateurManagerInterface
         return (bool) $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['adresseEmail' => $email]);
     }
 
+    public function getAvatar(string $hash){
+        $utilisateur = $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['mailHash' => $hash]);
+        if(!$utilisateur){
+            return null;
+        }
+        else if ($utilisateur->isMasquer()){
+            return null;
+        }else{
+            return $utilisateur->getPhotoProfil();
+        }
+    }
+
 }

@@ -15,4 +15,6 @@ interface UtilisateurManagerInterface
     public function loginExists(string $login): bool;
 
     public function emailExists(string $email): bool;
+
+    public function getAvatar(string $hash);
 }

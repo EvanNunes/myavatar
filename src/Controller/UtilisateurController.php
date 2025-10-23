@@ -8,13 +8,17 @@ use App\Service\Interface\FlashMessageHelperInterface;
 use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
+
 final class UtilisateurController extends AbstractController
 {
+    public function __construct(private KernelInterface $appKernel){}
     #[Route('/utilisateur', name: 'app_utilisateur')]
     public function index(): Response
     {
@@ -59,6 +63,18 @@ final class UtilisateurController extends AbstractController
         }
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig',["lastUsername"=> $lastUsername]);
+    }
+    #[Route('/avatar/{hash}', name: 'get_avatar', methods: ['GET', 'POST'])]
+    public function getAvatar(UtilisateurManagerInterface $utilisateurManager, string $hash) : Response {
+        $file = $this->appKernel->getProjectDir();
+        if ($utilisateurManager->getAvatar($hash)){
+            $file = $file . "/var/utilisateurs_avatar/uploads/" . $hash . ".png";
+        }else{
+            $file = "img/anonyme.png";
+        }
+
+        $response = new BinaryFileResponse($file);
+        return $response;
     }
 }
 
