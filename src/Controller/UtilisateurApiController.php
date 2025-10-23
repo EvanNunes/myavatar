@@ -14,7 +14,7 @@ final class UtilisateurApiController extends AbstractController
     {
     }
 
-    #[Route('/api/utilisateur/check-login', name: 'api_check_login', methods: ['POST'])]
+    #[Route('/api/utilisateur/check-login', name: 'api_check_login',options: ["expose" => true],methods: ['POST'])]
     public function checkLogin(Request $request): JsonResponse
     {
         $login = $request->request->get('value');
@@ -23,7 +23,7 @@ final class UtilisateurApiController extends AbstractController
         return new JsonResponse(['exists' => $exists]);
     }
 
-    #[Route('/api/utilisateur/check-email', name: 'api_check_email', methods: ['POST'])]
+    #[Route('/api/utilisateur/check-email', name: 'api_check_email', options: ["expose" => true],methods: ['POST'])]
     public function checkEmail(Request $request): JsonResponse
     {
         $email = $request->request->get('value');

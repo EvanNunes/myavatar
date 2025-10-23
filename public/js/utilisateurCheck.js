@@ -30,14 +30,14 @@ document.addEventListener('DOMContentLoaded', function () {
     checkDataUtilisateur(
         "utilisateur_login",
         "login-feedback",
-        apiUtilisateur+"/check-login",
+        Routing.generate('api_check_login'),
         "Ce login est déjà pris."
     );
 
     checkDataUtilisateur(
         "utilisateur_adresseEmail",
         "email-feedback",
-        apiUtilisateur+"/check-email",
+        Routing.generate('api_check_email'),
         "Cet email est déjà utilisé."
     );
 });
