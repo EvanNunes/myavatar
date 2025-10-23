@@ -8,10 +8,12 @@ use App\Service\FlashMessageHelperInterface;
 use App\Service\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use function Symfony\Component\Translation\t;
 
 final class UtilisateurController extends AbstractController
 {
@@ -59,6 +61,23 @@ final class UtilisateurController extends AbstractController
         }
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig',["lastUsername"=> $lastUsername]);
+    }
+
+    #[Route('/utilisateur/check-login', name: 'uti_check_login',options: ["expose" => true],methods: ['POST'])]
+    public function checkLogin(UtilisateurManagerInterface $utilisateurManager, Request $request): JsonResponse
+    {
+        $login = $request->request->get('value');
+        dump($request->getContent());
+        $exists = $utilisateurManager->loginExists($login);
+        return new JsonResponse(['exists' => $exists]);
+    }
+
+    #[Route('/utilisateur/check-email', name: 'uti_check_email', options: ["expose" => true],methods: ['POST'])]
+    public function checkEmail(UtilisateurManagerInterface $utilisateurManager,Request $request): JsonResponse
+    {
+        $email = $request->request->get('value');
+        $exists = $utilisateurManager->emailExists($email);
+        return new JsonResponse(['exists' => $exists]);
     }
 }
 
