@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const xhr = new XMLHttpRequest();
             xhr.open("POST", url, true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-            console.log(field.value);
+            console.log(field.value.length);
             xhr.addEventListener("load", function () {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     const data = JSON.parse(xhr.responseText);
@@ -17,7 +17,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         field.classList.remove("is-valid");
                     } else {
                         feedback.textContent = "";
-                        field.classList.add("is-valid");
+                        if (field.value.length > 3){
+                            field.classList.add("is-valid");
+                        }else {
+                            field.classList.remove("is-valid")
+                        }
                         field.classList.remove("is-invalid");
                     }
                 }
@@ -30,14 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
     checkDataUtilisateur(
         "utilisateur_login",
         "login-feedback",
-        Routing.generate('api_check_login'),
+        Routing.generate('uti_check_login'),
         "Ce login est déjà pris."
     );
 
     checkDataUtilisateur(
         "utilisateur_adresseEmail",
         "email-feedback",
-        Routing.generate('api_check_email'),
+        Routing.generate('uti_check_email'),
         "Cet email est déjà utilisé."
     );
 });

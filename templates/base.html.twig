@@ -14,11 +14,6 @@
         {% endblock %}
         <script defer src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
         <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
-        <script>
-            let siteBase = "{{ asset('.') }}";
-            let apiBase = siteBase + "/api";
-            let apiUtilisateur = apiBase + "/utilisateur";
-        </script>
         {% block style %}
 
         {% endblock %}
