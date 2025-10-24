@@ -18,22 +18,32 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href={{ path('myavatar') }}>Accueil</a>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href={{ path('profil') }}>Profil</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Panel admin</a>
-                    </li>
+                    {% if is_granted('ROLE_USER') %}
+                        <li class="nav-item"><a class="nav-link" href={{ path('profil') }}>Profil</a></li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link " aria-disabled="true">Panel admin</a>
+                        </li>
+                    {% endif %}
+
                 </ul>
-                <div class="nav-item btn btn-outline-secondary me-2">
-                    <a class="nav-link " href={{ path('connexion') }}>Connexion</a>
+                {% if is_granted('ROLE_USER') %}
+                    <form class="d-flex" method="post" action="{{ path('_logout_main') }}" >
+                        <button class="btn btn-outline-danger" type="submit" id="btn-deconnexion">Déconnexion</button>
 
-                </div>
-                <div class="nav-item btn btn-outline-secondary me-2">
-                    <a class="nav-link " aria-disabled="true" href={{ path('inscription') }} >Inscription</a>
-                </div>
-                <form class="d-flex" method="post" action="{{ path('_logout_main') }}" >
-                    <button class="btn btn-outline-danger" type="submit" id="btn-deconnexion">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <div class="nav-item btn btn-outline-secondary me-2">
+                        <a class="nav-link " href={{ path('connexion') }}>Connexion</a>
 
-                </form>
+                    </div>
+                    <div class="nav-item btn btn-outline-secondary me-2">
+                        <a class="nav-link " aria-disabled="true" href={{ path('inscription') }} >Inscription</a>
+                    </div>
+                {% endif %}
+
+
 
             </div>
         </div>
