@@ -48,4 +48,19 @@ final class ProfilController extends AbstractController
             'sidebar' => 'modifliens',
         ]);
     }
+
+    #[Route('/profil/verified-accounts', name: 'verified_accounts')]
+    public function verifiedaccounts(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'compteverifier',
+        ]);
+    }
+    #[Route('/profil/interests', name: 'interests')]
+    public function interests(): Response
+    {
+        return $this->render('profil/index.html.twig', [
+            'sidebar' => 'interets',
+        ]);
+    }
 }
