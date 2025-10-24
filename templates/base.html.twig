@@ -14,22 +14,48 @@
         {% endblock %}
         <script defer src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
         <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+
         {% block style %}
 
         {% endblock %}
     </head>
     <body>
     {%  include('svg.html.twig') %}
-    <div>
 
-        {% for message in app.flashes('success') %}
-            <span>{{ message }}</span>
-        {% endfor %}
 
-        {% for message in app.flashes('error') %}
-            <span>{{ message }}</span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100; margin-top: 60px;">
+        {# On parcourt correctement app.flashes() avec les parenthèses #}
+        {% for label, messages in app.flashes() %}
+            {% for message in messages %}
+                <div class="toast align-items-center text-bg-{{ label == 'success' ? 'success' : (label == 'error' ? 'danger' : (label == 'warning' ? 'warning' : 'info')) }} border-0 animate-toast show"
+                     role="alert" aria-live="assertive" aria-atomic="true"
+                     data-bs-delay="3000" data-bs-autohide="true">
+                    <div class="toast-header">
+                        <strong class="me-auto">Message Flash</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        {{ message }}
+                    </div>
+                </div>
+            {% endfor %}
         {% endfor %}
     </div>
         {% block body %}{% endblock %}
+
+
     </body>
 </html>

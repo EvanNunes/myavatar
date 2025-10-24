@@ -324,3 +324,37 @@ body {
 .hover-li:hover a .hoverarrow {
     transform: translateX(4px);
 }
+
+/* Animation d'apparition */
+@keyframes toastIn {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Animation de disparition */
+@keyframes toastOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Classes appliquées au toast */
+.animate-toast {
+    animation: toastIn 0.4s ease forwards;
+}
+
+/* Classe dynamique pour la sortie */
+.animate-toast.hide-toast {
+    animation: toastOut 0.4s ease forwards;
+}
