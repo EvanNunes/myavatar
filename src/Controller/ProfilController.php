@@ -13,56 +13,64 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProfilController extends AbstractController
 {
+
+
+
+    private function renderProfil(string $sidebar): Response
+    {
+        $interets = $this->getUser()->getInterets();
+
+        return $this->render('profil/index.html.twig', array_merge([
+            'sidebar' => $sidebar,
+            'interets' => $interets,
+        ]
+        ));
+    }
+
+
+
     #[Route('/profil', name: 'profil')]
     public function index(): Response
     {
-
-        $interets = $this->getUser()->getInterets();
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'base',
-            'interets' => $interets,
-        ]);
+        return $this->renderProfil('base') ;
     }
 
 
     #[Route('/profil/about', name: 'about')]
     public function about(): Response
     {
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'propos',
-        ]);
+        return $this->renderProfil('propos') ;
+
     }
 
     #[Route('/profil/link', name: 'link')]
     public function link(): Response
     {
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'liens',
-        ]);
+
+        return $this->renderProfil('liens') ;
+
     }
 
     #[Route('/profil/link/add', name: 'add_link')]
     public function add_link(): Response
     {
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'addliens',
-        ]);
+        return $this->renderProfil('addliens') ;
+
     }
 
     #[Route('/profil/link/modify', name: 'modif_link')]
     public function modif_link(): Response
     {
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'modifliens',
-        ]);
+        return $this->renderProfil('modifliens') ;
+
     }
 
     #[Route('/profil/verified-accounts', name: 'verified_accounts')]
     public function verifiedaccounts(): Response
     {
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'compteverifier',
-        ]);
+
+        return $this->renderProfil('compteverifier') ;
+
     }
     #[Route('/profil/interests', name: 'interests', methods: ['GET', 'POST'])]
     public function interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository): Response
@@ -105,10 +113,7 @@ final class ProfilController extends AbstractController
         $interets = $this->getUser()->getInterets();
 
 
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'interets',
-            'interets' => $interets
-        ]);
+        return $this->renderProfil('interets') ;
     }
 
     #[Route('/profil/interests/delete/{nom}', name: 'delete_interests')]
@@ -131,9 +136,7 @@ final class ProfilController extends AbstractController
         }
 
 
-        return $this->render('profil/index.html.twig', [
-            'sidebar' => 'interets',
-            'interets' => $interets
-        ]);
+        return $this->renderProfil('interets') ;
+
     }
 }
