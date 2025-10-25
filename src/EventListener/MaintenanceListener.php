@@ -18,17 +18,16 @@ class MaintenanceListener
     public function __invoke(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        if($request->getPathInfo() === "/maintenance" && $this->appEnv === 'dev') {
-            return;
-        }else if ($request->getPathInfo() === "/maintenance" && $this->appEnv === 'prod'){
-            $event->setResponse(new RedirectResponse($request->getBaseUrl()));
+        if ($request->getPathInfo() === "/maintenance") {
+            if ($this->appEnv === 'prod') {
+                $event->setResponse(new RedirectResponse($request->getBaseUrl()));
+            }
             return;
         }
 
         if ($this->appEnv === 'prod') {
             return;
         }
-
 
         $baseUrl = $request->getBaseUrl();
         $maintenanceUrl = $baseUrl . '/maintenance';
