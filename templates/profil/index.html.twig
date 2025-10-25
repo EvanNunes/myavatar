@@ -118,9 +118,12 @@
                             <div class="section-card bg-white p-4 mt-4">
                                 <h6 class="mb-3">Intérêts</h6>
                                 <div>
-                                    <span class="badge rounded-pill bg-light text-dark me-2">Gaming</span>
-                                    <span class="badge rounded-pill bg-light text-dark me-2">Développement</span>
-                                    <span class="badge rounded-pill bg-light text-dark me-2">Voitures</span>
+                                    {%  for interet in interets %}
+
+                                    <span class="badge rounded-pill bg-light text-dark me-2">{{ interet.nom }}</span>
+
+
+                                    {% endfor %}
                                 </div>
                             </div>
 

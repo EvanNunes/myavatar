@@ -79,6 +79,7 @@ final class UtilisateurController extends AbstractController
         $exists = $utilisateurManager->emailExists($email);
         return new JsonResponse(['exists' => $exists]);
     }
+
 }
 
 
