@@ -14,6 +14,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use function Symfony\Component\Translation\t;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 final class UtilisateurController extends AbstractController
 {
@@ -29,7 +31,7 @@ final class UtilisateurController extends AbstractController
     public function inscription(Request $request, UtilisateurManagerInterface $utilisateurManager, EntityManagerInterface $entityManager, FlashMessageHelperInterface $flashMessageHelper): Response
     {
         if ($this->isGranted('ROLE_USER')) {
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('profil');
         }
 
         $utilisateur = new Utilisateur();
@@ -57,7 +59,7 @@ final class UtilisateurController extends AbstractController
     #[Route('/connexion', name: 'connexion', methods: ['GET', 'POST'])]
     public function connexion(AuthenticationUtils $authenticationUtils) : Response {
         if($this->isGranted('ROLE_USER')) {
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('profil');
         }
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig',["lastUsername"=> $lastUsername]);
@@ -79,6 +81,24 @@ final class UtilisateurController extends AbstractController
         $exists = $utilisateurManager->emailExists($email);
         return new JsonResponse(['exists' => $exists]);
     }
+
+    #[Route('/utilisateur/supprimerCompte', name: 'supprimer_compte', methods: ['POST'])]
+    public function suppressionCompte(EntityManagerInterface $entityManager, UtilisateurManagerInterface $utilisateurManager, TokenStorageInterface $tokenStorage, SessionInterface $session): Response
+    {
+        $user = $this->getUser();
+        if (!$user) {
+            $this->addFlash('error', 'Vous devez être connecté pour supprimer votre compte.');
+            return $this->redirectToRoute('connexion');
+        }
+        $utilisateurManager->supprimerImage($user);
+        $entityManager->remove($user);
+        $entityManager->flush();
+        $tokenStorage->setToken(null);
+        $session->invalidate();
+        $this->addFlash('success', 'Votre compte a été supprimé.');
+        return $this->redirectToRoute('myavatar');
+    }
+
 
 }
 

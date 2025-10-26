@@ -40,6 +40,18 @@ class UtilisateurManager implements UtilisateurManagerInterface
         }
     }
 
+    public function supprimerImage(Utilisateur $utilisateur) : void
+    {
+        $filename = $utilisateur->getPhotoProfil();
+        if ($filename) {
+            $filePath = $this->dossierPhotoProfil . '/' . $filename;
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+        }
+        $utilisateur->setPhotoProfil(null);
+    }
+
     private function chiffrerMail(Utilisateur $utilisateur) : void
     {
         $mailHash = $this->passwordHasher->hashPassword($utilisateur, $utilisateur->getAdresseEmail());
