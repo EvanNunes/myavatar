@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service;
+namespace App\Service\Interface;
 
 use App\Entity\Utilisateur;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -17,4 +17,6 @@ interface UtilisateurManagerInterface
     public function loginExists(string $login): bool;
 
     public function emailExists(string $email): bool;
+
+    public function getAvatar(string $hash);
 }

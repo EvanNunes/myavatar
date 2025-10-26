@@ -3,6 +3,7 @@ namespace App\Service;
 
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
+use App\Service\Interface\FlashMessageHelperInterface;
 
 class FlashMessageHelper implements FlashMessageHelperInterface
 {
