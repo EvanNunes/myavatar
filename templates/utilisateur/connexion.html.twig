@@ -1,36 +1,35 @@
 {% extends "base.html.twig" %}
 {% block titre %}Connexion{% endblock %}
 {% block body %}
-    <main class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
+    {% include 'base/navbar.html.twig' %}
 
-                <div class="card shadow-lg border-0 rounded-3">
-                    <div class="card-header bg-dark text-white text-center">
-                        <h3>Connexion</h3>
+    <main class="d-flex justify-content-center align-items-center min-vh-100 rosepastel">
+        <div class="card shadow-lg border-0 rounded-3" style="width: 100%; max-width: 600px;">
+            <div class="card-header bg-dark text-white text-center">
+                <h3>Connexion</h3>
+            </div>
+            <div class="card-body p-4">
+
+                <form action="{{ path('connexion') }}" method="post" class="basic-form">
+
+                    <div class="mb-3">
+                        <label for="login" class="form-label fw-bold required">Login</label>
+                        <div class="input-group">
+                            <span class="input-group-text">@</span>
+                            <input class="form-control" id="login" type="text" name="_username" value="{{ lastUsername }}" required>
+                        </div>
                     </div>
-                    <div class="card-body p-4">
 
-                        <form action="{{ path('connexion') }}" method="post" class="basic-form">
-
-                            <div class="mb-3">
-                                <label for="login" class="form-label">Login</label>
-                                <input id="login" type="text" name="_username" value="{{ lastUsername }}" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="password" class="form-label">Mot de passe</label>
-                                <input id="password" type="password" name="_password" required>
-                            </div>
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-primary btn-lg"> Se connecter</button>
-                            </div>
-
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                        </form>
-
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold required">Mot de passe</label>
+                        <input class="form-control" id="password" type="password" name="_password" required>
                     </div>
-                </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg"> Se connecter</button>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                </form>
 
             </div>
         </div>

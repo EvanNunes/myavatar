@@ -1,0 +1,24 @@
+<div
+        class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark"
+        style="width: 280px"
+>
+    <hr />
+
+    {{ include('profil/sidebar/' ~ type ~ '.html.twig') }}
+
+    <hr />
+    <div class="">
+        <div
+                class="d-flex align-items-center text-white text-decoration-none "
+        >
+            <img
+                    src="{{ asset("img/anonyme.png") }}"
+                    alt=""
+                    width="32"
+                    height="32"
+                    class="rounded-circle me-2"
+            />
+            <strong>Evian</strong>
+        </div>
+    </div>
+</div>

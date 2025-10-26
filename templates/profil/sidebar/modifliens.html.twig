@@ -1,0 +1,45 @@
+<ul class="nav nav-pills flex-column mb-auto mt-4" >
+    <li class="nav-item">
+        <a href="{{ path('link') }}" class="nav-link active" aria-current="page">
+            <svg
+                    class="bi pe-none me-2"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+            >
+                <use xlink:href="#arrowleft"></use>
+            </svg>
+            Retours
+        </a>
+    </li>
+    <hr />
+
+    <li>
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">URL</label>
+            <input type="email" class="form-control" id="exampleFormControlInput1" >
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">Titre</label>
+            <input type="email" class="form-control" id="exampleFormControlInput1" >
+        </div>
+
+
+
+        <div class="mb-3">
+            <div class="btn form-control btn-success">
+                <a class="nav-link text-white " aria-disabled="true" href={{ path('add_link') }} >Modifier</a>
+
+            </div>
+
+            <div class="btn form-control btn-outline-danger mt-2">
+                <a class="nav-link text-white" aria-disabled="true" href={{ path('add_link') }} >Supprimer</a>
+            </div>
+
+        </div>
+
+
+
+    </li>
+</ul>

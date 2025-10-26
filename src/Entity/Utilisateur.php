@@ -47,6 +47,12 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?bool $masquer = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $aPropos = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $lieu = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -161,6 +167,30 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setMasquer(bool $masquer): static
     {
         $this->masquer = $masquer;
+
+        return $this;
+    }
+
+    public function getAPropos(): ?string
+    {
+        return $this->aPropos;
+    }
+
+    public function setAPropos(?string $aPropos): static
+    {
+        $this->aPropos = $aPropos;
+
+        return $this;
+    }
+
+    public function getLieu(): ?string
+    {
+        return $this->lieu;
+    }
+
+    public function setLieu(?string $lieu): static
+    {
+        $this->lieu = $lieu;
 
         return $this;
     }

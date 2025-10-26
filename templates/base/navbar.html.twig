@@ -1,0 +1,51 @@
+<header data-bs-theme="dark">
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">MyAvatar</a>
+            <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href={{ path('myavatar') }}>Accueil</a>
+                    </li>
+                    {% if is_granted('ROLE_USER') %}
+                        <li class="nav-item"><a class="nav-link" href={{ path('profil') }}>Profil</a></li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link " aria-disabled="true">Panel admin</a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+                {% if is_granted('ROLE_USER') %}
+                    <form class="d-flex" method="post" action="{{ path('_logout_main') }}" >
+                        <button class="btn btn-outline-danger" type="submit" id="btn-deconnexion">Déconnexion</button>
+
+                    </form>
+                {% else %}
+                    <div class="nav-item btn btn-outline-secondary me-2">
+                        <a class="nav-link " href={{ path('connexion') }}>Connexion</a>
+
+                    </div>
+                    <div class="nav-item btn btn-outline-secondary me-2">
+                        <a class="nav-link " aria-disabled="true" href={{ path('inscription') }} >Inscription</a>
+                    </div>
+                {% endif %}
+
+
+
+            </div>
+        </div>
+    </nav>
+</header>
