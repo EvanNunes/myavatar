@@ -79,6 +79,25 @@ final class UtilisateurController extends AbstractController
         $exists = $utilisateurManager->emailExists($email);
         return new JsonResponse(['exists' => $exists]);
     }
+
+    #[Route('/utilisateur/toggle-masque', name: 'uti_toggle_masque', options: ["expose" => true], methods: ['POST'])]
+    public function toggleMasque(EntityManagerInterface $entityManager): JsonResponse
+    {
+        $user = $this->getUser();
+        if (!$user) {
+            return new JsonResponse(['error' => 'Utilisateur non connecté'], 403);
+        }
+
+        $nouvelEtat = !$user->isMasquer();
+        $user->setMasquer($nouvelEtat);
+        $entityManager->flush();
+
+        return new JsonResponse([
+            'success' => true,
+            'masquer' => $nouvelEtat
+        ]);
+    }
+
 }
 
 
