@@ -3,7 +3,7 @@
 {% block title %}Profil{% endblock %}
 
 {% block body %}
-
+    <script defer type="text/javascript" src="{{ asset("js/boutonMasquer.js") }}"></script>
 
     <main class="d-flex flex-nowrap" style="background-color: #fff4fa">
         {% include('base/navbar.html.twig') %}
@@ -70,7 +70,7 @@
                                 <h6 class="mb-3">Comptes vérifiés</h6>
                                 <div class="row">
                                     <div class="col-6 d-flex flex-column">
-                                        <div  class="d-inline-flex align-items-center text-decoration-none">
+                                        <div class="d-inline-flex align-items-center text-decoration-none">
                                             <svg
                                                     class="bi pe-none me-2"
                                                     width="16"
@@ -90,7 +90,7 @@
                                     </div>
 
                                     <div class="col-6 d-flex flex-column">
-                                        <div  class="d-inline-flex align-items-center text-decoration-none">
+                                        <div class="d-inline-flex align-items-center text-decoration-none">
                                             <svg
                                                     class="bi pe-none me-2"
                                                     width="16"
@@ -118,12 +118,26 @@
                             <div class="section-card bg-white p-4 mt-4">
                                 <h6 class="mb-3">Intérêts</h6>
                                 <div>
-                                    {%  for interet in interets %}
+                                    {% for interet in interets %}
 
-                                    <span class="badge rounded-pill bg-light text-dark me-2">{{ interet.nom }}</span>
+                                        <span class="badge rounded-pill bg-light text-dark me-2">{{ interet.nom }}</span>
 
 
                                     {% endfor %}
+                                </div>
+                            </div>
+                            <div class="section-card bg-white p-4 mt-4">
+                                <h6 class="mb-3">Masquer</h6>
+                                <div id="etat-masque">
+                                    {% if app.user.isMasquer() == "1" %}
+                                        <p> Votre compte est masqué</p>
+                                    {% else %}
+                                        <p> Votre compte n'est pas masqué</p>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <button id="bouton-masquer" class="btn btn-secondary">
+                                        {{ app.user.isMasquer() ? 'Afficher mon compte' : 'Masquer mon compte' }}</button>
                                 </div>
                             </div>
 
