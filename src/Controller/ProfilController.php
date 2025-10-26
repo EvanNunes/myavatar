@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Interets;
+use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
+use App\Service\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use http\Client\Curl\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,15 +18,14 @@ final class ProfilController extends AbstractController
 
 
 
-    private function renderProfil(string $sidebar): Response
+    private function renderProfil(string $sidebar, array $param = []): Response
     {
         $interets = $this->getUser()->getInterets();
 
-        return $this->render('profil/index.html.twig', array_merge([
-            'sidebar' => $sidebar,
-            'interets' => $interets,
-        ]
-        ));
+        $param['sidebar'] = $sidebar;
+        $param['interets'] = $interets;
+
+        return $this->render('profil/index.html.twig', $param);
     }
 
 
@@ -37,9 +38,30 @@ final class ProfilController extends AbstractController
 
 
     #[Route('/profil/about', name: 'about')]
-    public function about(): Response
+    public function about(
+        Request $request, 
+        EntityManagerInterface $entityManager, 
+        UtilisateurManagerInterface $utilisateurManager
+    ): Response
     {
-        return $this->renderProfil('propos') ;
+        if (!$this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('connexion');
+        }
+        $utilisateur = $this->getUser();
+        $form = $this->createForm(ProfilType::class, $utilisateur, [
+            'method' => 'POST',
+            'action' => $this->generateUrl('about'),
+        ]);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $fichierPhotoProfil = $form["photoProfil"]->getData();
+            $utilisateurManager->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
+            $entityManager->persist($utilisateur);
+            $entityManager->flush();
+
+        }
+
+        return $this->renderProfil('propos', ['form' => $form, 'utilisateur' => $utilisateur]);
 
     }
 

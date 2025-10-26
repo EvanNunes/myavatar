@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Utilisateur;
+use App\Form\ProfilType;
 use App\Form\UtilisateurType;
 use App\Service\FlashMessageHelperInterface;
 use App\Service\UtilisateurManagerInterface;
@@ -26,7 +27,12 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/inscription', name: 'inscription', methods: ['GET', 'POST'])]
-    public function inscription(Request $request, UtilisateurManagerInterface $utilisateurManager, EntityManagerInterface $entityManager, FlashMessageHelperInterface $flashMessageHelper): Response
+    public function inscription(
+        Request $request, 
+        UtilisateurManagerInterface $utilisateurManager, 
+        EntityManagerInterface $entityManager, 
+        FlashMessageHelperInterface $flashMessageHelper
+    ): Response
     {
         if ($this->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('app_profil');
@@ -40,7 +46,11 @@ final class UtilisateurController extends AbstractController
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $utilisateurManager->processNewUtilisateur($utilisateur, $form->get('plainPassword')->getData(), $form->get('fichierPhotoProfil')->getData());
+            $utilisateurManager->processNewUtilisateur(
+                $utilisateur, 
+                $form->get('plainPassword')->getData(), 
+                $form->get('fichierPhotoProfil')->getData()
+            );
             $entityManager->persist($utilisateur);
             $entityManager->flush();
             $this->addFlash('success', "Inscription réussie !");
@@ -73,8 +83,7 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/utilisateur/check-email', name: 'uti_check_email', options: ["expose" => true],methods: ['POST'])]
-    public function checkEmail(UtilisateurManagerInterface $utilisateurManager,Request $request): JsonResponse
-    {
+    public function checkEmail(UtilisateurManagerInterface $utilisateurManager,Request $request): JsonResponse{
         $email = $request->request->get('value');
         $exists = $utilisateurManager->emailExists($email);
         return new JsonResponse(['exists' => $exists]);

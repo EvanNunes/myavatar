@@ -12,6 +12,8 @@ interface UtilisateurManagerInterface
      */
     public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?UploadedFile $fichierPhotoProfil): void;
 
+    public function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void;
+
     public function loginExists(string $login): bool;
 
     public function emailExists(string $email): bool;

@@ -29,7 +29,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Sauvegarde l'image de profil dans le dossier de destination puis affecte son nom au champ correspondant dans la classe de l'utilisateur
      */
-    private function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void {
+    public function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void {
         if($fichierPhotoProfil != null) {
             $fileName = uniqid($utilisateur->getLogin()) . '.' . $fichierPhotoProfil->guessExtension();
             $fichierPhotoProfil->move($this->dossierPhotoProfil, $fileName);
@@ -59,7 +59,6 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $this->chiffrerMail($utilisateur);
         $this->initialiserMasquer($utilisateur);
     }
-
 
     public function loginExists(string $login): bool
     {
