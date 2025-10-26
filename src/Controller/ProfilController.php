@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\Interets;
 use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
-use App\Service\UtilisateurManagerInterface;
+use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use http\Client\Curl\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,8 +15,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProfilController extends AbstractController
 {
-
-
 
     private function renderProfil(string $sidebar, array $param = []): Response
     {

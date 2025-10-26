@@ -3,7 +3,9 @@
 {% block title %}Profil{% endblock %}
 
 {% block body %}
-
+    {% if utilisateur is not defined %}
+        {% set utilisateur = app.user %}
+    {% endif %}
 
     <main class="d-flex flex-nowrap" style="background-color: #fff4fa">
         {% include('base/navbar.html.twig') %}
@@ -21,8 +23,9 @@
                                 <div class="banner">
                                     <div
                                             class="profile-avatar"
-                                            style="background-image: url('{{ asset('img/anonyme.png') }}');">
+                                            style="background-image: url('{{ path('get_avatar', { hash: utilisateur.mailHash }) }}');">
                                     </div>
+                                    
                                 </div>
 
                                 <div class="profile-body">

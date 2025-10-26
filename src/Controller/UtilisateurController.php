@@ -71,7 +71,7 @@ final class UtilisateurController extends AbstractController
     #[Route('/connexion', name: 'connexion', methods: ['GET', 'POST'])]
     public function connexion(AuthenticationUtils $authenticationUtils) : Response {
         if($this->isGranted('ROLE_USER')) {
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('profil');
         }
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig',["lastUsername"=> $lastUsername]);
@@ -79,7 +79,8 @@ final class UtilisateurController extends AbstractController
     #[Route('/avatar/{hash}', name: 'get_avatar', methods: ['GET', 'POST'])]
     public function getAvatar(UtilisateurManagerInterface $utilisateurManager, string $hash) : Response {
         $file = $this->appKernel->getProjectDir();
-        if ($utilisateurManager->getAvatar($hash)){
+        $mailHashConnectee = $this->getUser()->getMailHash();
+        if ($utilisateurManager->getAvatar($hash) || $mailHashConnectee === $hash){
             $file = $file . "/var/utilisateurs_avatar/uploads/" . $hash . ".png";
         }else{
             $file = "img/anonyme.png";
