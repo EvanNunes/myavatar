@@ -23,7 +23,7 @@
                     {% endif %}
                     {% if is_granted('ROLE_ADMIN') %}
                         <li class="nav-item">
-                            <a class="nav-link " aria-disabled="true">Panel admin</a>
+                            <a class="nav-link " aria-disabled="true" href={{ path('admin') }}>Panel admin</a>
                         </li>
                     {% endif %}
 
