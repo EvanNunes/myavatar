@@ -16,30 +16,27 @@
 
     <li>
 
-        <div class="mb-3">
-            <label for="exampleFormControlInput1" class="form-label">URL</label>
-            <input type="email" class="form-control" id="exampleFormControlInput1" >
-        </div>
-        <div class="mb-3">
-            <label for="exampleFormControlInput1" class="form-label">Titre</label>
-            <input type="email" class="form-control" id="exampleFormControlInput1" >
-        </div>
-
-
-
-        <div class="mb-3">
-            <div class="btn form-control btn-success">
-                <a class="nav-link text-white " aria-disabled="true" href={{ path('add_link') }} >Modifier</a>
-
+        <form action="{{ path('modif_link', {'ancienNom':ancienNom}) }}" method="post">
+            <div class="mb-3">
+                <label for="url" class="form-label">URL</label>
+                <input type="url" class="form-control" id="url" name="url" required>
+            </div>
+            <div class="mb-3">
+                <label for="titre" class="form-label">Titre</label>
+                <input type="text" class="form-control" id="titre" name="titre" required>
             </div>
 
-            <div class="btn form-control btn-outline-danger mt-2">
-                <a class="nav-link text-white" aria-disabled="true" href={{ path('add_link') }} >Supprimer</a>
+
+            <div class="mb-3">
+                <div class="btn form-control btn-success">
+                    <button type="submit" class="nav-link text-white " aria-disabled="true">Modifier</button>
+                </div>
+
+                <div class="btn form-control btn-outline-danger mt-2">
+                    <a class="nav-link text-white" aria-disabled="true" href="{{ path("delete_link", {"nom": ancienNom}) }}">Supprimer</a>
+                </div>
             </div>
-
-        </div>
-
-
+        </form>
 
     </li>
 </ul>
