@@ -96,7 +96,6 @@ final class UtilisateurController extends AbstractController
     public function checkLogin(UtilisateurManagerInterface $utilisateurManager, Request $request): JsonResponse
     {
         $login = $request->request->get('value');
-        dump($request->getContent());
         $exists = $utilisateurManager->loginExists($login);
         return new JsonResponse(['exists' => $exists]);
     }
