@@ -8,6 +8,8 @@
         {% set utilisateur = app.user %}
     {% endif %}
 
+
+    <script defer src="{{ asset('js/boutonSupprimerCompte.js') }}"></script>
     <main class="d-flex flex-nowrap" style="background-color: #fff4fa">
         {% include('base/navbar.html.twig') %}
         {% include 'profil/sidebar/basesidebar.html.twig' with {'type': sidebar} %}
@@ -125,6 +127,17 @@
                                     <button id="bouton-masquer" class="btn btn-secondary">
                                         {{ app.user.isMasquer() ? 'Afficher mon compte' : 'Masquer mon compte' }}</button>
                                 </div>
+                            </div>
+                            <div class="section-card bg-white p-4 mt-4 border-danger-subtle">
+                                <h6 class="mb-3 text-danger">Suppresion de compte</h6>
+                                <p>
+                                    Supprimer votre compte sera irreversible
+                                </p>
+                                <form method="post" action="{{ path('supprimer_compte') }}">
+                                    <button id="bouton-supprimer" type="submit" class="btn btn-danger">
+                                        Supprimer mon compte
+                                    </button>
+                                </form>
                             </div>
 
                         </div>

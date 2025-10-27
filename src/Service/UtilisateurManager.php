@@ -46,6 +46,17 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $mailHash = hash('sha256', $email);
         $utilisateur->setMailHash($mailHash);
     }
+    public function supprimerImage(Utilisateur $utilisateur) : void
+    {
+        $filename = $utilisateur->getPhotoProfil();
+        if ($filename) {
+            $filePath = $this->dossierPhotoProfil . '/' . $filename;
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+        }
+        $utilisateur->setPhotoProfil(null);
+    }
 
     private function initialiserMasquer(Utilisateur $utilisateur) : void{
         $utilisateur->setMasquer(true);
@@ -60,6 +71,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
         $this->initialiserMasquer($utilisateur);
     }
+
 
     public function loginExists(string $login): bool
     {

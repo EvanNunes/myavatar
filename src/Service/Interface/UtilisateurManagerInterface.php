@@ -18,5 +18,7 @@ interface UtilisateurManagerInterface
 
     public function emailExists(string $email): bool;
 
+    public function supprimerImage(Utilisateur $utilisateur) : void;
+
     public function getAvatar(string $hash);
 }
