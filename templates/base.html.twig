@@ -14,6 +14,9 @@
         {% endblock %}
         <script defer src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
         <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+        <script defer type="text/javascript" src="{{ asset("js/utilisateurCheck.js") }}"></script>
+        <script defer src="{{ asset('js/boutonSupprimerCompte.js') }}"></script>
+        <script defer type="text/javascript" src="{{ asset("js/boutonMasquer.js") }}"></script>
 
         {% block style %}
 

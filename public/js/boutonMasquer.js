@@ -23,7 +23,11 @@ async function toggleMasquage(event) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+function initBoutonMasquer()
+{
     const bouton = document.getElementById("bouton-masquer");
     bouton.addEventListener("click", toggleMasquage);
-});
+}
+document.addEventListener("turbo:load", initBoutonMasquer);
+document.addEventListener("DOMContentLoaded", initBoutonMasquer);
+
