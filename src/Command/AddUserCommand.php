@@ -3,7 +3,7 @@
 namespace App\Command;
 
 use App\Entity\Utilisateur;
-use App\Service\UtilisateurManagerInterface;
+use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
