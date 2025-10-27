@@ -3,7 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Interets;
+use App\Entity\VerifiedAccount;
+use App\Entity\VerifiedSite;
 use App\Repository\InteretsRepository;
+use App\Repository\VerifiedAccountRepository;
+use App\Repository\VerifiedSiteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use http\Client\Curl\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,14 +20,16 @@ final class ProfilController extends AbstractController
 
 
 
-    private function renderProfil(string $sidebar): Response
+    private function renderProfil(string $sidebar, array $ext = []): Response
     {
         $interets = $this->getUser()->getInterets();
+        $account = $this->getUser()->getVerifiedAccounts();
 
         return $this->render('profil/index.html.twig', array_merge([
             'sidebar' => $sidebar,
             'interets' => $interets,
-        ]
+            'verified_accounts' => $account,
+        ],$ext
         ));
     }
 
@@ -72,6 +78,67 @@ final class ProfilController extends AbstractController
         return $this->renderProfil('compteverifier') ;
 
     }
+    #[Route('/profil/verified-accounts/{nom}/add', name: 'add_verified_accounts', methods: ['GET', 'POST'])]
+    public function addverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    {
+        $user = $this->getUser();
+        $existing = $accountRepository->getAccountParUserEtSite($user, $verifiedSite);
+
+
+        if ($request->isMethod('POST')) {
+            $urlFin = trim($request->request->get('urlfin'));
+
+            if (!$urlFin) {
+                $this->addFlash('error', 'Le champ ne peut pas être vide.');
+                return $this->redirectToRoute('add_verified_accounts', ['nom' => $verifiedSite->getNom()]);
+            }
+
+            if ($existing) {
+                $existing->setSuffixe($urlFin);
+                $this->addFlash('success', 'Ton lien a été mis à jour !');
+            } else {
+                $verifiedAccount = new VerifiedAccount();
+                $verifiedAccount->setUser($user);
+                $verifiedAccount->setSite($verifiedSite);
+                $verifiedAccount->setSuffixe($urlFin);
+
+                $manager->persist($verifiedAccount);
+                $this->addFlash('success', 'Compte ajouté avec succès !');
+            }
+
+            $manager->flush();
+            return $this->redirectToRoute('verified_accounts');
+
+        }
+
+        return $this->renderProfil('addCompteVerifier', ['site' => $verifiedSite, 'account' => $existing]) ;
+
+    }
+
+
+    #[Route('/profil/verified-accounts/{nom}/remove', name: 'remove_verified_accounts')]
+    public function removeverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    {
+
+        $user = $this->getUser();
+        $account = $accountRepository->getAccountParUserEtSite($user, $verifiedSite);
+
+        if ($account != null) {
+            $user->removeVerifiedAccount($account);
+            $manager->persist($user);
+            $manager->flush();
+            $this->addFlash('success', 'Le compte vérifié ' . $account->getSite()->getNom() . " a bien été supprimé ");
+        }
+        else {
+            $this->addFlash('error', "Le compte n'a pas pu être retiré ");
+        }
+
+        return $this->renderProfil('compteverifier') ;
+
+
+    }
+
+
     #[Route('/profil/interests', name: 'interests', methods: ['GET', 'POST'])]
     public function interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository): Response
     {

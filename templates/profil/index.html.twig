@@ -69,45 +69,28 @@
                             <div class="section-card bg-white p-4 mt-4">
                                 <h6 class="mb-3">Comptes vérifiés</h6>
                                 <div class="row">
-                                    <div class="col-6 d-flex flex-column">
-                                        <div  class="d-inline-flex align-items-center text-decoration-none">
-                                            <svg
-                                                    class="bi pe-none me-2"
-                                                    width="16"
-                                                    height="16"
-                                                    aria-hidden="true"
-                                            >
-                                                <use xlink:href="#linkedin"></use>
-                                            </svg>
-                                            <small class="fw-semibold">Linkedin</small>
+                                    {% for account in verified_accounts %}
+                                        <div class="col-6 d-flex flex-column mt-2">
+                                            <div  class="d-inline-flex align-items-center text-decoration-none">
+                                                <svg
+                                                        class="bi pe-none me-2"
+                                                        width="16"
+                                                        height="16"
+                                                        aria-hidden="true"
+                                                >
+                                                    <use xlink:href="#{{ account.site.nom }}"></use>
+                                                </svg>
+                                                <small class="fw-semibold">{{ account.site.nom }}</small>
 
 
-                                        </div>
-                                        <a href="#" class="d-inline-flex align-items-center text-decoration-none">
-                                            <small class="text-truncate">linkedin.com/in/evan-nunes</small>
-                                        </a>
-
-                                    </div>
-
-                                    <div class="col-6 d-flex flex-column">
-                                        <div  class="d-inline-flex align-items-center text-decoration-none">
-                                            <svg
-                                                    class="bi pe-none me-2"
-                                                    width="16"
-                                                    height="16"
-                                                    aria-hidden="true"
-                                            >
-                                                <use xlink:href="#github"></use>
-                                            </svg>
-                                            <small class="fw-semibold">GitHub</small>
-
+                                            </div>
+                                            <a href="{{ account.site.BaseUrl }}{{ account.Suffixe }}" class="d-inline-flex align-items-center text-decoration-none">
+                                                <small class="text-truncate">{{ account.site.BaseUrl }}{{ account.Suffixe }}</small>
+                                            </a>
 
                                         </div>
-                                        <a href="#" class="d-inline-flex align-items-center text-decoration-none">
-                                            <small class="text-truncate">https://github.com/EvanAttack</small>
-                                        </a>
 
-                                    </div>
+                                    {% endfor %}
 
 
                                 </div>

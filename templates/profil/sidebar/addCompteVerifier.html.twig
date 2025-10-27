@@ -1,0 +1,64 @@
+{% set prefixMap = {
+    'LinkedIn': '/in/',
+    'GitHub': '/',
+    'GitLab': '/',
+    'Youtube': '/@',
+    'Twitch': '/',
+    'Reddit': '/user/',
+    'Threads': '@',
+    'Stack Overflow': '/users/'
+} %}
+
+{% set prefix = prefixMap[site.nom]|default('/') %}
+
+
+
+<ul class="nav nav-pills flex-column mb-auto mt-4" >
+    <li class="nav-item">
+        <a href="{{ path('verified_accounts') }}" class="nav-link active" aria-current="page">
+            <svg
+                    class="bi pe-none me-2"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+            >
+                <use xlink:href="#arrowleft"></use>
+            </svg>
+            Retours
+        </a>
+    </li>
+    <hr />
+
+    <li>
+        <div class="mb-3">
+
+            <label for="exampleFormControlInput1" class="form-label"> {{site.nom}} </label>
+            <form action="{{ path('add_verified_accounts', {'nom' : site.nom}) }}" method="post">
+            <div class="mb-3">
+                    <ul class="nav nav-pills flex-column mb-auto" >
+                        <li class="nav-item hover-li">
+                            <div class="input-group">
+                                <span class="input-group-text">{{ prefix }}</span>
+                                <input type="text" class="form-control" id="" placeholder="evan-nunes" name="urlfin"  {% if account is not null %}
+                                value="{{account.suffixe}}"
+                                {% endif %}>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mb-3">
+                    <button class="btn form-control btn-outline-primary" type="submit">{% if account is not null %}
+                            Modifier
+                            {% else %}
+                            Ajouter
+                        {% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="btn form-control btn-outline-danger mt-2">
+            <a class="nav-link text-white" aria-disabled="true" href={{ path('remove_verified_accounts', {'nom' : site.nom}) }} >Supprimer</a>
+        </div>
+    </li>
+</ul>

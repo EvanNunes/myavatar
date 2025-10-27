@@ -61,9 +61,16 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToMany(targetEntity: Interets::class, inversedBy: 'utilisateurs')]
     private Collection $interets;
 
+    /**
+     * @var Collection<int, VerifiedAccount>
+     */
+    #[ORM\OneToMany(targetEntity: VerifiedAccount::class, mappedBy: 'user')]
+    private Collection $verifiedAccounts;
+
     public function __construct()
     {
         $this->interets = new ArrayCollection();
+        $this->verifiedAccounts = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -228,6 +235,36 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function removeInteret(Interets $interet): static
     {
         $this->interets->removeElement($interet);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, VerifiedAccount>
+     */
+    public function getVerifiedAccounts(): Collection
+    {
+        return $this->verifiedAccounts;
+    }
+
+    public function addVerifiedAccount(VerifiedAccount $verifiedAccount): static
+    {
+        if (!$this->verifiedAccounts->contains($verifiedAccount)) {
+            $this->verifiedAccounts->add($verifiedAccount);
+            $verifiedAccount->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeVerifiedAccount(VerifiedAccount $verifiedAccount): static
+    {
+        if ($this->verifiedAccounts->removeElement($verifiedAccount)) {
+            // set the owning side to null (unless already changed)
+            if ($verifiedAccount->getUser() === $this) {
+                $verifiedAccount->setUser(null);
+            }
+        }
 
         return $this;
     }
