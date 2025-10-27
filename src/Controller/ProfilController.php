@@ -50,6 +50,7 @@ final class ProfilController extends AbstractController
             'method' => 'POST',
             'action' => $this->generateUrl('about'),
         ]);
+        
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $fichierPhotoProfil = $form["photoProfil"]->getData();
