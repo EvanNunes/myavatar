@@ -358,3 +358,43 @@ body {
 .animate-toast.hide-toast {
     animation: toastOut 0.4s ease forwards;
 }
+
+.maintenancce {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+}
+
+.donate-btn {
+    display: inline-block;
+    background: #ffd700;
+    color: #333;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 15px 0;
+    transition: background 0.3s;
+}
+.donate-btn:hover {
+    background: #ffb347;
+}
+.giphy-embed {
+    margin: 20px 0;
+}
+footer {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #666;
+}
+.joke {
+    font-style: italic;
+    color: #555;
+}
+
+
+
