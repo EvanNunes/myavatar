@@ -84,26 +84,26 @@ final class ProfilController extends AbstractController
     #[Route('/profil/link/add', name: 'add_link')]
     public function add_link(): Response
     {
-        return $this->renderProfil('addliens') ;
+        return $this->renderProfil('addLiens') ;
 
     }
 
     #[Route('/profil/link/modify', name: 'modif_link')]
     public function modif_link(): Response
     {
-        return $this->renderProfil('modifliens') ;
+        return $this->renderProfil('modifLiens') ;
 
     }
 
     #[Route('/profil/verified-accounts', name: 'verified_accounts')]
-    public function verifiedaccounts(): Response
+    public function verifiedAccounts(): Response
     {
 
-        return $this->renderProfil('compteverifier') ;
+        return $this->renderProfil('compteVerifier') ;
 
     }
     #[Route('/profil/verified-accounts/{nom}/add', name: 'add_verified_accounts', methods: ['GET', 'POST'])]
-    public function addverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function addVerifiedAccount(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
     {
         $user = $this->getUser();
         $existing = $accountRepository->getAccountParUserEtSite($user, $verifiedSite);
@@ -141,7 +141,7 @@ final class ProfilController extends AbstractController
 
 
     #[Route('/profil/verified-accounts/{nom}/remove', name: 'remove_verified_accounts')]
-    public function removeverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function removeVerifiedAccount(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
     {
 
         $user = $this->getUser();
@@ -157,7 +157,7 @@ final class ProfilController extends AbstractController
             $this->addFlash('error', "Le compte n'a pas pu être retiré ");
         }
 
-        return $this->renderProfil('compteverifier') ;
+        return $this->renderProfil('compteVerifier') ;
 
 
     }
@@ -208,7 +208,7 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profil/interests/delete/{nom}', name: 'delete_interests')]
-    public function delete_interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository, ?Interets $interet): Response
+    public function remove_interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository, ?Interets $interet): Response
     {
         $user = $this->getUser();
         $interets = $user->getInterets();
