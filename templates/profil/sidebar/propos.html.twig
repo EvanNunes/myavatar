@@ -19,11 +19,15 @@
                 {{ form_label(form.aPropos, 'A propos de vous') }}
 		    	{{ form_widget(form.aPropos, {'class': "form-control", 'id': "exampleFormControlTextarea1", 'attr' : {"placeholder": "BIO"}}) }}
 		    </div>
-            <div class="mb-3 d-flex">
+            <div class="mb-3">
                 {{ form_label(form.lieu, 'Lieu') }}
 		    	{{ form_widget(form.lieu, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Montpellier"}}) }}
 		    </div>
+        <div class="mb-3">
+            {{ form_label(form.photoProfil, 'Photo De Profil') }}
             {{ form_widget(form.photoProfil, {'required' : '', 'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+        </div>
+
 		    {{ form_widget(form.submit, {'class': 'btn form-control btn-outline-primary', 'id': "exemple-submit", 'label' : "Valider"}) }}
 		    {{ form_rest(form) }}
 		{{ form_end(form) }}

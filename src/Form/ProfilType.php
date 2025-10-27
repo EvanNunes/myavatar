@@ -19,16 +19,50 @@ class ProfilType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('login', TextType::class)
+            ->add('login', TextType::class, [
+                "attr" => [
+                    'minlength' => 4, 'maxlength' => 20,
+                    'class' => 'form-control',
+                    'placeholder' => 'Entrez votre login'
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
+                ]
+            ])
             ->add('photoProfil', FileType::class, [
                 "mapped" => false,
                 "constraints" => [
                     new File(maxSize : '10M', extensions : ['jpg', 'png'], maxSizeMessage: "L'image fait plus de 10mo", extensionsMessage: "fichier invalide")
+                ],
+                "attr" => [
+                    'accept' => '.jpg,.jpeg,.png', // <-- gère accept côté client
+                    'class' => 'form-control'
+
                 ]
             ])
-            ->add('aPropos', TextareaType::class)
-            ->add('lieu', TextType::class)
-            ->add('submit', SubmitType::class)
+            ->add('aPropos', TextareaType::class,[
+                "attr" => [
+                    'minlength' => 4, 'maxlength' => 20,
+                    'class' => 'form-control',
+                    'placeholder' => 'Entrez votre login'
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
+                ]
+            ])
+            ->add('lieu', TextType::class, [
+                "attr" => [
+                    'class' => 'form-control',
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
+                ]
+            ])
+            ->add('submit', SubmitType::class, [
+                "attr" => [
+                    'class' => 'form-control btn form-control btn-outline-primary mt-3',
+                ],
+            ])
         ;
     }
 
