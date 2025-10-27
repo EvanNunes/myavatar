@@ -63,6 +63,11 @@ final class ProfilController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $fichierPhotoProfil = $form["photoProfil"]->getData();
+            $vouloirSupprimer = $form["supprimerImage"]->getData();
+            
+            if ($vouloirSupprimer){
+                $utilisateurManager->supprimerImage($utilisateur);
+            }
             $utilisateurManager->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
             $entityManager->persist($utilisateur);
             $entityManager->flush();
@@ -103,7 +108,12 @@ final class ProfilController extends AbstractController
 
     }
     #[Route('/profil/verified-accounts/{nom}/add', name: 'add_verified_accounts', methods: ['GET', 'POST'])]
-    public function addverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function addverifiedaccounts(
+        ?VerifiedSite $verifiedSite, 
+        Request $request, 
+        EntityManagerInterface $manager, 
+        VerifiedAccountRepository $accountRepository
+    ): Response
     {
         $user = $this->getUser();
         $existing = $accountRepository->getAccountParUserEtSite($user, $verifiedSite);
@@ -141,7 +151,12 @@ final class ProfilController extends AbstractController
 
 
     #[Route('/profil/verified-accounts/{nom}/remove', name: 'remove_verified_accounts')]
-    public function removeverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function removeverifiedaccounts(
+        ?VerifiedSite $verifiedSite, 
+        Request $request, 
+        EntityManagerInterface $manager, 
+        VerifiedAccountRepository $accountRepository
+    ): Response
     {
 
         $user = $this->getUser();
@@ -158,8 +173,6 @@ final class ProfilController extends AbstractController
         }
 
         return $this->renderProfil('compteverifier') ;
-
-
     }
 
 

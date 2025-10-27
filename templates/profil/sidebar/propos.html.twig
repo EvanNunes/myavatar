@@ -13,17 +13,20 @@
 		{{ form_start(form, {'attr': {'id' : 'form'}}) }}
 		    <div class="mb-3">
                 {{ form_label(form.login, 'Nom Prenom') }}
-		    	{{ form_widget(form.login, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Evian"}}) }}
+		    	{{ form_widget(form.login, {'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Evian", 'class': "form-control"}}) }}
+				<div id="login-feedback" class="form-text text-danger"></div>
 		    </div>
             <div class="mb-3">
                 {{ form_label(form.aPropos, 'A propos de vous') }}
-		    	{{ form_widget(form.aPropos, {'class': "form-control", 'id': "exampleFormControlTextarea1", 'attr' : {"placeholder": "BIO"}}) }}
+		    	{{ form_widget(form.aPropos, {'id': "exampleFormControlTextarea1", 'attr' : {"placeholder": "BIO", 'class': "form-control"}}) }}
 		    </div>
             <div class="mb-3 d-flex">
                 {{ form_label(form.lieu, 'Lieu') }}
-		    	{{ form_widget(form.lieu, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Montpellier"}}) }}
+		    	{{ form_widget(form.lieu, {'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Montpellier", 'class': "form-control"}}) }}
 		    </div>
-            {{ form_widget(form.photoProfil, {'required' : '', 'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+            {{ form_widget(form.photoProfil, {'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+			{{ form_label(form.lieu, 'Voulez vous supprimer votre photo de profil ?') }}
+			{{ form_widget(form.supprimerImage) }}
 		    {{ form_widget(form.submit, {'class': 'btn form-control btn-outline-primary', 'id': "exemple-submit", 'label' : "Valider"}) }}
 		    {{ form_rest(form) }}
 		{{ form_end(form) }}

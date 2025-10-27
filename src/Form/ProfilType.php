@@ -6,7 +6,10 @@ use App\Entity\Interets;
 use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ButtonType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\RadioType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -21,13 +24,26 @@ class ProfilType extends AbstractType
         $builder
             ->add('login', TextType::class)
             ->add('photoProfil', FileType::class, [
+                "required" => false,
                 "mapped" => false,
                 "constraints" => [
                     new File(maxSize : '10M', extensions : ['jpg', 'png'], maxSizeMessage: "L'image fait plus de 10mo", extensionsMessage: "fichier invalide")
                 ]
             ])
-            ->add('aPropos', TextareaType::class)
+            ->add('aPropos', TextareaType::class, [
+                'required' => false,
+            ])
             ->add('lieu', TextType::class)
+            ->add('supprimerImage', ChoiceType::class, [
+                "mapped" => false,
+                "choices" => [
+                    'Oui' => true,
+                    'Non' => false,
+                ],
+                "expanded" => true,
+                "multiple" => false,
+                "data" => false
+            ])
             ->add('submit', SubmitType::class)
         ;
     }
