@@ -1,0 +1,92 @@
+<ul class="nav nav-pills flex-column mb-auto mt-4" >
+    <li class="nav-item">
+        <a href="{{ path('profil') }}" class="nav-link active" aria-current="page">
+            <svg
+                    class="bi pe-none me-2"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+            >
+                <use xlink:href="#arrowleft"></use>
+            </svg>
+            Retours
+        </a>
+    </li>
+    <hr />
+
+    <li>
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">Paramètres</label>
+
+            <ul class="nav nav-pills flex-column mb-auto" >
+                <li class="nav-item hover-li">
+                    <a href="{{ path('modifmail')}}" class="nav-link text-white d-flex justify-content-between align-items-center">
+                        <span class="d-flex align-items-center">
+
+                          Changer l'adresse Mail
+                        </span>
+                        <svg class="bi pe-none hoverarrow" width="16" height="16" aria-hidden="true" fill="none" stroke-width="2">
+                            <use xlink:href="#arrowright"></use>
+                        </svg>
+
+                    </a>
+                </li>
+                <li class="nav-item hover-li">
+                    <a href="{{ path('modifpassword')}}" class="nav-link text-white d-flex justify-content-between align-items-center">
+                        <span class="d-flex align-items-center">
+                          Changer le Mot de passe
+                        </span>
+                        <svg class="bi pe-none hoverarrow" width="16" height="16" aria-hidden="true" fill="none" stroke-width="2">
+                            <use xlink:href="#arrowright"></use>
+                        </svg>
+
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <hr/>
+
+        <div class="mb-3">
+
+                <h6 class="mb-3">Masquer</h6>
+                <div id="etat-masque">
+                    {% if app.user.isMasquer() == "1" %}
+                        <p> Votre compte est masqué</p>
+                    {% else %}
+                        <p> Votre compte n'est pas masqué</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <button id="bouton-masquer" class="btn form-control btn-outline-info">
+                        {{ app.user.isMasquer() ? 'Afficher mon compte' : 'Masquer mon compte' }}</button>
+                </div>
+
+        </div>
+
+        <hr/>
+
+        <div class="mb-3">
+
+            <h6 class="mb-3 text-danger">Suppresion de compte</h6>
+            <p>
+                Supprimer votre compte sera irreversible
+            </p>
+            <form method="post" action="{{ path('supprimer_compte') }}">
+                <button id="bouton-supprimer" type="submit" class="btn form-control btn-outline-danger">
+                    Supprimer mon compte
+                </button>
+            </form>
+
+        </div>
+
+
+
+
+
+
+
+
+    </li>
+</ul>

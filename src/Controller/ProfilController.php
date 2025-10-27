@@ -230,4 +230,22 @@ final class ProfilController extends AbstractController
         return $this->renderProfil('interets') ;
 
     }
+
+    #[Route('/profil/settings', name: 'settings')]
+    public function settings(): Response
+    {
+        return $this->renderProfil('settings') ;
+    }
+
+    #[Route('/profil/settings/mail', name: 'modifmail')]
+    public function modifMail(): Response
+    {
+        return $this->renderProfil('modifMail') ;
+    }
+    #[Route('/profil/settings/password', name: 'modifpassword')]
+    public function modifPassword(): Response
+    {
+        return $this->renderProfil('modifPassword') ;
+    }
+
 }

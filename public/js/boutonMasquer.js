@@ -12,10 +12,10 @@ async function toggleMasquage(event) {
         const texteMasque = document.getElementById('etat-masque');
 
         if (data.masquer) {
-            texteMasque.textContent = "Votre compte est masqué";
+            texteMasque.innerHTML = "<p>Votre compte est masqué </p>";
             button.textContent = "Afficher mon compte";
         } else {
-            texteMasque.textContent = "Votre compte n'est pas masqué";
+            texteMasque.innerHTML = "<p>Votre compte n'est pas masqué</p>";
             button.textContent = "Masquer mon compte";
         }
     } else {
