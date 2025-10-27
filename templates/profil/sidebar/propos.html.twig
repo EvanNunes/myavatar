@@ -1,34 +1,31 @@
- <ul class="nav nav-pills flex-column mb-auto mt-4" >
-        <li class="nav-item">
-            <a href="{{ path('profil') }}" class="nav-link active" aria-current="page">
-                <svg
-                        class="bi pe-none me-2"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                >
-                    <use xlink:href="#arrowleft"></use>
-                </svg>
-                Retours
-            </a>
-        </li>
-        <hr />
+<ul class="nav nav-pills flex-column mb-auto mt-4">
+	<li class="nav-item">
+		<a href="{{ path('profil') }}" class="nav-link active" aria-current="page">
+			<svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+				<use xlink:href="#arrowleft"></use>
+			</svg>
+			Retours
+		</a>
+	</li>
+	<hr/>
 
-        <li>
-
+	<li>
+		{{ form_start(form, {'attr': {'id' : 'form'}}) }}
+		    <div class="mb-3">
+                {{ form_label(form.login, 'Nom Prenom') }}
+		    	{{ form_widget(form.login, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Evian"}}) }}
+		    </div>
             <div class="mb-3">
-                <label for="exampleFormControlInput1" class="form-label">Prenom</label>
-                <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Evian">
-            </div>
-            <div class="mb-3">
-                <label for="exampleFormControlTextarea1" class="form-label">A propos de moi</label>
-                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="exampleFormControlInput1" class="form-label">Lieu</label>
-                <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Montpellier">
-            </div>
-
-
-        </li>
-    </ul>
+                {{ form_label(form.aPropos, 'A propos de vous') }}
+		    	{{ form_widget(form.aPropos, {'class': "form-control", 'id': "exampleFormControlTextarea1", 'attr' : {"placeholder": "BIO"}}) }}
+		    </div>
+            <div class="mb-3 d-flex">
+                {{ form_label(form.lieu, 'Lieu') }}
+		    	{{ form_widget(form.lieu, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Montpellier"}}) }}
+		    </div>
+            {{ form_widget(form.photoProfil, {'required' : '', 'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+		    {{ form_widget(form.submit, {'class': 'btn form-control btn-outline-primary', 'id': "exemple-submit", 'label' : "Valider"}) }}
+		    {{ form_rest(form) }}
+		{{ form_end(form) }}
+	</li>
+</ul>

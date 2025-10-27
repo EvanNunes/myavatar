@@ -6,6 +6,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Service\Interface\UtilisateurManagerInterface;
 
 class UtilisateurManager implements UtilisateurManagerInterface
 {
@@ -29,9 +30,9 @@ class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Sauvegarde l'image de profil dans le dossier de destination puis affecte son nom au champ correspondant dans la classe de l'utilisateur
      */
-    private function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void {
+    public function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void {
         if($fichierPhotoProfil != null) {
-            $fileName = uniqid($utilisateur->getLogin()) . '.' . $fichierPhotoProfil->guessExtension();
+            $fileName = $utilisateur->getMailHash() . '.' . $fichierPhotoProfil->guessExtension();
             $fichierPhotoProfil->move($this->dossierPhotoProfil, $fileName);
             $utilisateur->setPhotoProfil($fileName);
             //On configure le nom de l'image à sauvegarder
@@ -40,9 +41,9 @@ class UtilisateurManager implements UtilisateurManagerInterface
         }
     }
 
-    private function chiffrerMail(Utilisateur $utilisateur) : void
-    {
-        $mailHash = $this->passwordHasher->hashPassword($utilisateur, $utilisateur->getAdresseEmail());
+    private function chiffrerMail(Utilisateur $utilisateur) : void{
+        $email = strtolower(trim($utilisateur->getAdresseEmail()));
+        $mailHash = hash('sha256', $email);
         $utilisateur->setMailHash($mailHash);
     }
 
@@ -55,11 +56,10 @@ class UtilisateurManager implements UtilisateurManagerInterface
      */
     public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?UploadedFile $fichierPhotoProfil) : void {
         $this->chiffrerMotDePasse($utilisateur, $plainPassword);
-        $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
         $this->chiffrerMail($utilisateur);
+        $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
         $this->initialiserMasquer($utilisateur);
     }
-
 
     public function loginExists(string $login): bool
     {
@@ -69,6 +69,18 @@ class UtilisateurManager implements UtilisateurManagerInterface
     public function emailExists(string $email): bool
     {
         return (bool) $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['adresseEmail' => $email]);
+    }
+
+    public function getAvatar(string $hash){
+        $utilisateur = $this->entityManager->getRepository(Utilisateur::class)->findOneBy(['mailHash' => $hash]);
+        if(!$utilisateur){
+            return null;
+        }
+        else if ($utilisateur->isMasquer()){
+            return null;
+        }else{
+            return $utilisateur->getPhotoProfil();
+        }
     }
 
 }

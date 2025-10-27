@@ -4,6 +4,9 @@
 
 {% block body %}
     <script defer type="text/javascript" src="{{ asset("js/boutonMasquer.js") }}"></script>
+    {% if utilisateur is not defined %}
+        {% set utilisateur = app.user %}
+    {% endif %}
 
     <main class="d-flex flex-nowrap" style="background-color: #fff4fa">
         {% include('base/navbar.html.twig') %}
@@ -21,18 +24,18 @@
                                 <div class="banner">
                                     <div
                                             class="profile-avatar"
-                                            style="background-image: url('{{ asset('img/anonyme.png') }}');">
+                                            style="background-image: url('{{ path('get_avatar', { hash: utilisateur.mailHash }) }}');">
                                     </div>
                                 </div>
 
                                 <div class="profile-body">
                                     <div class="d-flex justify-content-between align-items-start">
                                         <div>
-                                            <div class="profile-name">Evan Nunes</div>
-                                            <div class="profile-location">Montpellier</div>
+                                            <div class="profile-name">{{utilisateur.login}}</div>
+                                            <div class="profile-location">{{utilisateur.lieu}}</div>
                                             <div class="text-muted" style="max-width:70%;">
                                                 <p>
-                                                    Ajout la description de la personne
+                                                    {{utilisateur.aPropos}}
                                                 </p>
                                             </div>
                                         </div>
