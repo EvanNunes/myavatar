@@ -8,6 +8,13 @@ Projet réalisé par : Evan N, Damien R., Matteo T., Paulo MP.
 
 Un mini manuel d’utilisation : comment utiliser l’application, comment accéder à un avatar, gérer son profil, les différentes routes, comment utiliser la commande pour créer/supprimer des utilisateurs, etc.
 
+Sur la page d'accueil du site, vous avez accès en haut à droite à l'inscription et à la connexion.
+Pour l'inscription, vous devez renseigner tout les champs sauf la photo qui est optionnelle ensuite vous serez rediriger
+sur la connexion. Entrez le mail et le mot de passe et vous serez rediriger sur votre profil.
+Une fois connecté, vous avez la possibilité de vous déconnecter en haut à droite.
+Sur la nav bar à gauche, l'utilisateur peut modifier ses informations (nom prenom, à propos, lieu et la photo),
+ensuite dans l'onglet paramètres, vous pouvez changer l'email, le mot de passe, masquer votre profil et le supprimer
+
 ---
 
 
