@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Interets;
 use App\Entity\VerifiedAccount;
 use App\Entity\VerifiedSite;
+use App\Form\PasswordType;
 use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
 use App\Repository\VerifiedAccountRepository;
@@ -68,7 +69,7 @@ final class ProfilController extends AbstractController
             $entityManager->flush();
 
         }
-
+        
         return $this->renderProfil('propos', ['form' => $form, 'utilisateur' => $utilisateur]);
 
     }
@@ -243,9 +244,29 @@ final class ProfilController extends AbstractController
         return $this->renderProfil('modifMail') ;
     }
     #[Route('/profil/settings/password', name: 'modifpassword')]
-    public function modifPassword(): Response
+    public function modifPassword(
+        Request $request,
+        UtilisateurManagerInterface $utilisateurManager,
+        EntityManagerInterface $manager
+    ): Response
     {
-        return $this->renderProfil('modifPassword') ;
+        $utilisateur = $this->getUser();
+        $form = $this->createForm(PasswordType::class, $utilisateur, [
+            'method' => 'POST',
+            'action' => $this->generateUrl('modifpassword'),
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $plainPassword = $form->get('password')->getData();
+            $newPlainPassword = $form->get('newPassword')->getData();
+            if($newPlainPassword != $plainPassword && $utilisateurManager->isSamePassword($utilisateur, $plainPassword)) {
+                $utilisateurManager->chiffrerMotDePasse($utilisateur, $newPlainPassword);
+            }
+            $manager->persist($utilisateur);
+            $manager->flush();
+        }
+        return $this->renderProfil('modifPassword',['form' => $form]) ;
     }
 
 }
