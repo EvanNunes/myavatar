@@ -159,4 +159,4 @@ php bin/console doctrine:fixtures:load
 Le lien du dépôt git : https://gitlabinfo.iutmontp.univ-montp2.fr/nunesevan/myavatar/-/tree/feature/readme?ref_type=heads
 
 
-Lien Webinfo :  https://webinfo.iutmontp.univ-montp2.fr/~nunesev/myavatar
+Lien Webinfo :  https://webinfo.iutmontp.univ-montp2.fr/~nunesev/myavatar/public
