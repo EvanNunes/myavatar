@@ -24,8 +24,11 @@
                 {{ form_label(form.lieu, 'Lieu') }}
 		    	{{ form_widget(form.lieu, {'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Montpellier", 'class': "form-control"}}) }}
 		    </div>
-            {{ form_label(form.photoProfil, 'Photo De Profil') }}
+        <div class="mb-3">
+
+        {{ form_label(form.photoProfil, 'Photo De Profil') }}
             {{ form_widget(form.photoProfil, {'attr' : {'accept' : 'image/png, image/jpeg'}}) }}
+        </div>
         <div class="form-check form-switch mt-3">
             {{ form_label(form.lieu, 'Voulez vous supprimer votre photo de profil ?') }}
 			{{ form_widget(form.supprimerImage) }}

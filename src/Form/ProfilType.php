@@ -43,6 +43,9 @@ class ProfilType extends AbstractType
                     'accept' => '.jpg,.jpeg,.png', // <-- gère accept côté client
                     'class' => 'form-control'
 
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
                 ]
             ])
             ->add('aPropos', TextareaType::class,[
