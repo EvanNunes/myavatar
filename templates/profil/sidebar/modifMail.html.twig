@@ -24,7 +24,8 @@
         </div>
         <div class="mb-3">
             {{ form_label(form.newAdresseEmail, 'Nouvelle adresse mail') }}
-		    {{ form_widget(form.newAdresseEmail, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "newpatate@exemple.fr"}}) }}
+		    {{ form_widget(form.newAdresseEmail, {'class': "form-control", 'id': "utilisateur_adresseEmail", 'attr' : {"placeholder": "newpatate@exemple.fr"}}) }}
+            <div id="email-feedback" class="form-text text-danger"></div>
         </div>
         {{ form_widget(form.Modifier) }}
         {{ form_rest(form) }}
