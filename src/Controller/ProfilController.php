@@ -131,7 +131,7 @@ final class ProfilController extends AbstractController
         }
 
         $ancienneUrl = $request->query->get('ancienneUrl');
-        return $this->renderProfil('modifliens', ['ancienNom' => $ancienNom, 'ancienneUrl' => $ancienneUrl]);
+        return $this->renderProfil('modifLiens', ['ancienNom' => $ancienNom, 'ancienneUrl' => $ancienneUrl]);
     }
 
     #[Route('/profil/link/{nom}/delete', name: 'delete_link', options: ["expose" => true], methods: ['DELETE'])]
