@@ -122,17 +122,23 @@ final class ProfilController extends AbstractController
             return $this->redirectToRoute('link');
         }
 
-        return $this->renderProfil('modifliens', ['ancienNom' => $ancienNom]);
-
+        $ancienneUrl = $request->query->get('ancienneUrl');
+        return $this->renderProfil('modifliens', ['ancienNom' => $ancienNom, 'ancienneUrl' => $ancienneUrl]);
     }
 
-    #[Route('/profil/link/{nom}/delete', name: 'delete_link', methods: ['GET'])]
+    #[Route('/profil/link/{nom}/delete', name: 'delete_link', options: ["expose" => true], methods: ['DELETE'])]
     public function delete_link(EntityManagerInterface $manager, string $nom): Response
     {
         $usr = $this->getUser();
-        $usr->removeLien($nom);
-        $manager->persist($usr);
-        $manager->flush();
+        $wasDeleted = $usr->removeLien($nom);
+
+        if($wasDeleted) {
+            $manager->persist($usr);
+            $manager->flush();
+            $this->addFlash('success', 'Lien supprimé avec succès !');
+        } else {
+            $this->addFlash('error', 'Lien introuvable.');
+        }
 
         return $this->redirectToRoute('link');
     }

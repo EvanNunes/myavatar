@@ -301,9 +301,11 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         return false;
     }
 
-    public function removeLien($nomLien) : void {
+    public function removeLien($nomLien) : bool {
         if (array_key_exists($nomLien, $this->liens)) {
             unset($this->liens[$nomLien]);
+            return true;
         }
+        return false;
     }
 }

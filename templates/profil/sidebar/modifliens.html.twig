@@ -19,11 +19,11 @@
         <form action="{{ path('modif_link', {'ancienNom':ancienNom}) }}" method="post">
             <div class="mb-3">
                 <label for="url" class="form-label">URL</label>
-                <input type="url" class="form-control" id="url" name="url" required>
+                <input type="url" class="form-control" id="url" name="url" value="{{ ancienneUrl }}" required>
             </div>
             <div class="mb-3">
                 <label for="titre" class="form-label">Titre</label>
-                <input type="text" class="form-control" id="titre" name="titre" required>
+                <input type="text" class="form-control" id="titre" name="titre" value="{{ ancienNom }}" required>
             </div>
 
 
@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="btn form-control btn-outline-danger mt-2">
-                    <a class="nav-link text-white" aria-disabled="true" href="{{ path("delete_link", {"nom": ancienNom}) }}">Supprimer</a>
+                    <a class="nav-link text-white" aria-disabled="true" id="supprLien" data-nom-lien="{{ ancienNom }}" href="#">Supprimer</a>
                 </div>
             </div>
         </form>
