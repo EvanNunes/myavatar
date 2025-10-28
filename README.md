@@ -77,7 +77,7 @@ Il est possible d'exécuter la commande avec certains paramètres manquants, voi
   - Photo de Profil 
     - Hash 256 du mail pour la photo de profi 
     - stockage des photos de profils dans var/utilsiateur_avatar
-    - Création d'une route pour récuper la photo de profil
+    - Création d'une route pour récupérer la photo de profil
 
 
 - ### Mattéo **27%**
