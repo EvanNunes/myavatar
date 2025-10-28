@@ -22,7 +22,7 @@ class AuthenticationEventListener {
     #[AsEventListener]
     public function loginFailureEvent(LoginFailureEvent $event) {
         $flashBag = $this->requestStack->getSession()->getFlashBag();
-        $flashBag->add('error', 'Login et/ou mot de passe incorrect !');
+        $flashBag->add('error', 'Adresse mail et/ou mot de passe incorrect !');
     }
     #[AsEventListener]
     public function logoutEvent(LogoutEvent $event) {

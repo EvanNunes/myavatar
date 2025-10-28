@@ -1,4 +1,4 @@
-[# Projet MyAvatar
+# Projet MyAvatar
 ## Équipe
 Projet réalisé par : Evan N, Damien R., Matteo T., Paulo MP.
 
@@ -10,14 +10,14 @@ Un mini manuel d’utilisation : comment utiliser l’application, comment accé
 
 Sur la page d'accueil du site, vous avez accès en haut à droite à **l'inscription** et à la **connexion.**
 
-Pour l'inscription, vous devez renseigner tout les champs sauf la photo qui est optionnelle ensuite vous serez redirigé
+Pour l'inscription, vous devez renseigner tous les champs sauf la photo qui est optionnelle ensuite vous serez redirigé
 sur la connexion.
 
 Entrez le mail et le mot de passe et vous serez redirigé sur votre profil.
 
-Une fois connecté, vous avez la possibilité de vous déconnecter en haut à droite.
+Une fois connecté, vous aurez la possibilité de vous déconnecter en haut à droite.
 
-Sur la nav bar à gauche, l'utilisateur peut :
+Sur la nav-bar à gauche, l'utilisateur peut :
 
 - A propos : modifier ses informations (nom prenom, à propos, lieu et la photo)
 - Liens : Ajouter des liens comme le PortFolio
@@ -57,6 +57,11 @@ Il est possible d'exécuter la commande avec certains paramètres manquants, voi
   - mdp : Sae@A3S5
 
 
+
+---
+## Maintenance
+
+Pour passer le site en mode maintenance, il faut donner la valeur true au paramètre en_maintenance dans le fichier services.yaml.
 
 ---
 
@@ -169,7 +174,7 @@ php bin/console doctrine:fixtures:load
 ```
 ---
 
-## Lien 
+## Liens 
 Le lien du dépôt git : https://gitlabinfo.iutmontp.univ-montp2.fr/nunesevan/myavatar/-/tree/feature/readme?ref_type=heads
 
 

@@ -78,7 +78,7 @@ final class ProfilController extends AbstractController
             $utilisateurManager->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
             $entityManager->persist($utilisateur);
             $entityManager->flush();
-            $this->addFlash('success', 'Profil mit à jours, réactualise la page pour voir la modification');
+            $this->addFlash('success', 'Profil mit à jour, réactualisez la page pour voir la modification');
             return $this->redirectToRoute('profil');
 
         }
@@ -135,7 +135,8 @@ final class ProfilController extends AbstractController
                 $this->addFlash('success', 'Lien modifié avec succès !');
             }
 
-    }
+            return $this->redirectToRoute('link');
+        }
 
         $ancienneUrl = $request->query->get('ancienneUrl');
         return $this->renderProfil('modifLiens', ['ancienNom' => $ancienNom, 'ancienneUrl' => $ancienneUrl]);
