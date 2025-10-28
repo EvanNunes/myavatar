@@ -60,6 +60,24 @@ Un récapitulatif de l’investissement de chaque membre du groupe dans le proje
 
 Éventuellement, des indications supplémentaires s’il y a des choses particulières à faire pour lancer et tester votre application en local (autrement que de lancer le serveur, configurer et générer la base de données, etc…)
 
+Commandes dans le docker :
+
+composer install
+
+Lier boostrap à l'environnement prod
+php bin/console importmap:require bootstrap
+php bin/console asset-map:compile
+
+Si y a une erreur lié à l'erreur 500 faire
+php bin/console c:c --env=dev
+php bin/console c:c --env=prod
+
+Si vous partez d'une BD vide faire :
+php bin/console doctrine:database:create
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+php bin/console doctrine:fixtures:load
+
 ---
 
 ## Lien GitLab
