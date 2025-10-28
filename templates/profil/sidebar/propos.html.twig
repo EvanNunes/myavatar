@@ -13,7 +13,7 @@
 		{{ form_start(form, {'attr': {'id' : 'form'}}) }}
 		    <div class="mb-3">
                 {{ form_label(form.login, 'Nom Prenom') }}
-		    	{{ form_widget(form.login, {'id': "exampleFormControlInput1", 'attr' : {"placeholder": "Evian", 'class': "form-control"}}) }}
+		    	{{ form_widget(form.login, {'id': "utilisateur_login", 'attr' : {"placeholder": "Evian", 'class': "form-control", 'data-initial-value': app.user.login}}) }}
 				<div id="login-feedback" class="form-text text-danger"></div>
 		    </div>
             <div class="mb-3">
