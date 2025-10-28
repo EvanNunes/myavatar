@@ -24,9 +24,11 @@ final class ProfilController extends AbstractController
     {
         $interets = $this->getUser()->getInterets();
         $account = $this->getUser()->getVerifiedAccounts();
+        $liens = $this->getUser()->getLiens() ;
 
         return $this->render('profil/index.html.twig', array_merge([
             'sidebar' => $sidebar,
+            'liens' => $liens,
             'interets' => $interets,
             'verified_accounts' => $account,
         ],$ext
