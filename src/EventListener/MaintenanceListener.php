@@ -12,20 +12,20 @@ use Symfony\Component\HttpKernel\KernelEvents;
 class MaintenanceListener
 {
     public function __construct(
-        #[Autowire(env: 'APP_ENV')] private string $appEnv
+        #[Autowire('%en_maintenance%')] private bool $maintenance
     ) {}
 
     public function __invoke(RequestEvent $event): void
     {
         $request = $event->getRequest();
         if ($request->getPathInfo() === "/maintenance") {
-            if ($this->appEnv === 'prod') {
+            if (!$this->maintenance) {
                 $event->setResponse(new RedirectResponse($request->getBaseUrl()));
             }
             return;
         }
 
-        if ($this->appEnv === 'prod') {
+        if (!$this->maintenance) {
             return;
         }
 

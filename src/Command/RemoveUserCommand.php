@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Repository\UtilisateurRepository;
+use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -17,7 +18,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class RemoveUserCommand extends Command
 {
-    public function __construct(private EntityManagerInterface $entityManager, private UtilisateurRepository $utilisateurRepository)
+    public function __construct(private EntityManagerInterface $entityManager,
+                                private UtilisateurManagerInterface $utilisateurManager,
+                                private UtilisateurRepository $utilisateurRepository)
     {
         parent::__construct();
     }
@@ -38,6 +41,7 @@ class RemoveUserCommand extends Command
             $usr = $this->utilisateurRepository->findOneBy(['login' => $login]);
 
             if ($usr) {
+                $this->utilisateurManager->supprimerImage($usr);
                 $this->entityManager->remove($usr);
                 $this->entityManager->flush();
                 $io->success('Utilisateur supprimé.');
