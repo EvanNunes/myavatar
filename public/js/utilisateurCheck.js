@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
+function initCheckUtilisateur(){
 
     function checkDataUtilisateur(fieldId, feedbackId, url, messageIfExists) {
         const field = document.getElementById(fieldId);
@@ -41,4 +41,8 @@ document.addEventListener('DOMContentLoaded', function () {
         Routing.generate('uti_check_email'),
         "Cet email est déjà utilisé."
     );
-});
+}
+
+
+document.addEventListener("turbo:load", initCheckUtilisateur);
+document.addEventListener("DOMContentLoaded", initCheckUtilisateur);
