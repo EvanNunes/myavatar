@@ -86,12 +86,14 @@ final class UtilisateurController extends AbstractController
         $mailHashConnectee = '';
 
         if ($this->isGranted('ROLE_USER')) {
-            $mailHashConnectee = $this->getUser()->getMailHash();
+            $utilisateur = $this->getUser();
+            $mailHashConnectee = $utilisateur->getMailHash();
         }
-        if ($utilisateurManager->getAvatar($hash) && $mailHashConnectee === $hash){
-            $file = $file . "/var/utilisateurs_avatar/uploads/" . $hash . ".png";
+        $photoProfil = $utilisateurManager->getAvatar($hash);
+        if ($photoProfil && $mailHashConnectee === $hash){
+            $file = $file . "/var/utilisateurs_avatar/uploads/" . $photoProfil;
         }else if($utilisateurManager->getAvatar($hash) == null && $mailHashConnectee === $hash){
-            $file = $file . "/var/utilisateurs_avatar/uploads/" . $hash . ".png";
+            $file = $file . "/var/utilisateurs_avatar/uploads/" . $utilisateur->getPhotoProfil();
         }else{
             $file = "img/anonyme.png";
         }
