@@ -78,13 +78,27 @@ final class UtilisateurController extends AbstractController
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig',["lastUsername"=> $lastUsername]);
     }
+
     #[Route('/avatar/{hash}', name: 'get_avatar', methods: ['GET', 'POST'])]
     public function getAvatar(UtilisateurManagerInterface $utilisateurManager, string $hash) : Response {
         $file = $this->appKernel->getProjectDir();
-        $mailHashConnectee = $this->getUser()->getMailHash();
-        if ($utilisateurManager->getAvatar($hash) || $mailHashConnectee === $hash){
-            $file = $file . "/var/utilisateurs_avatar/uploads/" . $hash . ".png";
+
+        $mailHashConnectee = '';
+
+        if ($this->isGranted('ROLE_USER')) {
+            $utilisateur = $this->getUser();
+            $mailHashConnectee = $utilisateur->getMailHash();
+        }
+        $photoProfil = $utilisateurManager->getAvatar($hash);
+        if ($photoProfil && $mailHashConnectee === $hash){
+            $file = $file . "/var/utilisateurs_avatar/uploads/" . $photoProfil;
+        }else if($utilisateurManager->getAvatar($hash) == null && $mailHashConnectee === $hash){
+            $file = $file . "/var/utilisateurs_avatar/uploads/" . $utilisateur->getPhotoProfil();
         }else{
+            $file = "img/anonyme.png";
+        }
+
+        if (!file_exists($file)) {
             $file = "img/anonyme.png";
         }
 
@@ -144,12 +158,3 @@ final class UtilisateurController extends AbstractController
 
 
 }
-
-
-
-
-
-
-
-
-
