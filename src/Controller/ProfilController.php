@@ -8,10 +8,8 @@ use App\Entity\VerifiedSite;
 use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
 use App\Repository\VerifiedAccountRepository;
-use App\Repository\VerifiedSiteRepository;
 use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
-use http\Client\Curl\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -81,18 +79,68 @@ final class ProfilController extends AbstractController
 
     }
 
-    #[Route('/profil/link/add', name: 'add_link')]
-    public function add_link(): Response
+    #[Route('/profil/link/add', name: 'add_link', methods: ['GET', 'POST'])]
+    public function add_link(Request $request, EntityManagerInterface $manager): Response
     {
-        return $this->renderProfil('addliens') ;
+        if ($request->isMethod('POST')) {
+            $usr = $this->getUser();
+            $nom = $request->request->get('titre');
+            $url = $request->request->get('url');
+            $wasAdded = $usr->addLien($nom, $url);
 
+            if(!$wasAdded) {
+                $this->addFlash('error', 'Ce nom est déjà utilisé.');
+            } else {
+                $manager->persist($usr);
+                $manager->flush();
+                $this->addFlash('success', 'Lien ajouté avec succès !');
+            }
+
+            return $this->redirectToRoute('link');
+        }
+
+        return $this->renderProfil('addliens');
     }
 
-    #[Route('/profil/link/modify', name: 'modif_link')]
-    public function modif_link(): Response
+    #[Route('/profil/link/{ancienNom}/modify', name: 'modif_link', methods: ['GET', 'POST'])]
+    public function modif_link(Request $request, EntityManagerInterface $manager, string $ancienNom): Response
     {
-        return $this->renderProfil('modifliens') ;
+        if ($request->isMethod('POST')) {
+            $usr = $this->getUser();
+            $nom = $request->request->get('titre');
+            $url = $request->request->get('url');
+            $wasChanged = $usr->setLien($ancienNom, $nom, $url);
 
+            if(!$wasChanged) {
+                $this->addFlash('error', 'Ce nom est déjà utilisé.');
+            } else {
+                $manager->persist($usr);
+                $manager->flush();
+                $this->addFlash('success', 'Lien modifié avec succès !');
+            }
+
+            return $this->redirectToRoute('link');
+        }
+
+        $ancienneUrl = $request->query->get('ancienneUrl');
+        return $this->renderProfil('modifliens', ['ancienNom' => $ancienNom, 'ancienneUrl' => $ancienneUrl]);
+    }
+
+    #[Route('/profil/link/{nom}/delete', name: 'delete_link', options: ["expose" => true], methods: ['DELETE'])]
+    public function delete_link(EntityManagerInterface $manager, string $nom): Response
+    {
+        $usr = $this->getUser();
+        $wasDeleted = $usr->removeLien($nom);
+
+        if($wasDeleted) {
+            $manager->persist($usr);
+            $manager->flush();
+            $this->addFlash('success', 'Lien supprimé avec succès !');
+        } else {
+            $this->addFlash('error', 'Lien introuvable.');
+        }
+
+        return $this->redirectToRoute('link');
     }
 
     #[Route('/profil/verified-accounts', name: 'verified_accounts')]

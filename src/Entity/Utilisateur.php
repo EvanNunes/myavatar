@@ -67,6 +67,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: VerifiedAccount::class, mappedBy: 'user')]
     private Collection $verifiedAccounts;
 
+    #[ORM\Column]
+    private array $liens = [];
+
     public function __construct()
     {
         $this->interets = new ArrayCollection();
@@ -267,5 +270,42 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         return $this;
+    }
+
+    public function getLiens(): array
+    {
+        return $this->liens;
+    }
+
+    public function setLiens(array $liens): static
+    {
+        $this->liens = $liens;
+
+        return $this;
+    }
+
+    public function setLien(string $ancienNom, string $nom, string $url) : bool {
+        if($ancienNom == $nom || !array_key_exists($nom, $this->liens)) {
+            $this->removeLien($ancienNom);
+            $this->liens[$nom] = $url;
+            return true;
+        }
+        return false;
+    }
+
+    public function addLien(string $nom, string $url) : bool {
+        if(!array_key_exists($nom, $this->liens)) {
+            $this->liens[$nom] = $url;
+            return true;
+        }
+        return false;
+    }
+
+    public function removeLien($nomLien) : bool {
+        if (array_key_exists($nomLien, $this->liens)) {
+            unset($this->liens[$nomLien]);
+            return true;
+        }
+        return false;
     }
 }

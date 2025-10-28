@@ -55,17 +55,19 @@
                             <div class="section-card bg-white p-4 v-gap">
                                 <h6 class="mb-3">Liens</h6>
                                 <div>
-                                    <a href="#" class="d-inline-flex align-items-center text-decoration-none">
-                                        <svg
-                                                class="bi pe-none me-2"
-                                                width="16"
-                                                height="16"
-                                                aria-hidden="true"
-                                        >
-                                            <use xlink:href="#link2"></use>
-                                        </svg>
-                                        Portfolio
-                                    </a>
+                                    {% for nom, url in utilisateur.liens %}
+                                        <a href="{{ url }}" class="d-inline-flex align-items-center text-decoration-none">
+                                            <svg
+                                                    class="bi pe-none me-2"
+                                                    width="16"
+                                                    height="16"
+                                                    aria-hidden="true"
+                                            >
+                                                <use xlink:href="#link2"></use>
+                                            </svg>
+                                            {{ nom }}
+                                        </a>
+                                    {% endfor %}
                                 </div>
                             </div>
 

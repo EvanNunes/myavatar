@@ -20,52 +20,25 @@
             <label for="exampleFormControlInput1" class="form-label">Vos Liens </label>
 
             <ul class="nav nav-pills flex-column mb-auto" >
-                <li class="nav-item hover-li">
-                    <a href="{{ path('modif_link') }}" class="nav-link text-white">
-                        <svg
-                                class="bi pe-none me-2"
-                                width="16"
-                                height="16"
-                                aria-hidden="true"
-                        >
-                            <use xlink:href="#link"></use>
-                        </svg>
-                        Portfolio
-                    </a>
-                </li>
-                <li class="nav-item hover-li">
-                    <a href="{{ path('modif_link') }}" class="nav-link text-white">
-                        <svg
-                                class="bi pe-none me-2"
-                                width="16"
-                                height="16"
-                                aria-hidden="true"
-                        >
-                            <use xlink:href="#link"></use>
-                        </svg>
-                        Portfolio
-                    </a>
-                </li>
-                <li class="nav-item hover-li">
-                    <a href="{{ path('modif_link') }}" class="nav-link text-white">
-                        <svg
-                                class="bi pe-none me-2"
-                                width="16"
-                                height="16"
-                                aria-hidden="true"
-                        >
-                            <use xlink:href="#link"></use>
-                        </svg>
-                        Portfolio
-                    </a>
-                </li>
+
+                {% for nom, url in utilisateur.liens %}
+                    <li class="nav-item hover-li">
+                        <a href="{{ path('modif_link', {'ancienNom': nom}) ~ '?ancienneUrl=' ~ url|url_encode }}" class="nav-link text-white">
+                            <svg
+                                    class="bi pe-none me-2"
+                                    width="16"
+                                    height="16"
+                                    aria-hidden="true"
+                            >
+                                <use xlink:href="#link"></use>
+                            </svg>
+                            {{ nom }}
+                        </a>
+                    </li>
+                {% endfor %}
 
             </ul>
-
-
         </div>
-
-
 
 
         <div class="mb-3">
@@ -73,11 +46,6 @@
                 <a class="nav-link " aria-disabled="true" href={{ path('add_link') }} >Ajouter un lien</a>
             </div>
         </div>
-
-
-
-
-
 
     </li>
 </ul>
