@@ -11,6 +11,7 @@
             <table class="table table-striped align-middle">
                 <thead>
                 <tr>
+                    <th>Photo</th>
                     <th>ID</th>
                     <th>Email</th>
                     <th>Rôles</th>
@@ -20,6 +21,13 @@
                 <tbody>
                 {% for user in users %}
                     <tr>
+                        <td>             <img
+                                    src="{{ path('get_avatar', { hash: user.mailHash }) }}"
+                                    alt=""
+                                    width="32"
+                                    height="32"
+                                    class="rounded-circle me-2"
+                            /></td>
                         <td>{{ user.login }}</td>
                         <td>{{ user.adresseEmail }}</td>
                         <td>{{ user.roles|join(', ') }}</td>
