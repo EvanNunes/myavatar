@@ -46,6 +46,18 @@ Ajoute un utilisateur avec son login, mot de passe, adresse mail, et rôle.
 Il est possible d'exécuter la commande avec certains paramêtres manquants, voir tous, car elle vérifie pour chacun s'il est vide, et si oui, demande à l'utilisateur d'entrer / choisir une valeur. Pour les paramêtres uniques comme le login et le mail, la commande vérifie qu'il n'existe pas déjà dans la bd. Il n'y a pas d'option pour cette commande.
 
 
+### Utilisateurs : 
+
+- Evian 
+  - mail : evian@gmaiL.com
+  - mdp : Sae@A3S5
+  - **ADMIN**
+- PAULO
+  - mail : paulo@gmail.com
+  - mdp : Sae@A3S5
+
+
+
 ---
 
 
@@ -119,6 +131,8 @@ Il est possible d'exécuter la commande avec certains paramêtres manquants, voi
      - Suppressions de lien 
      - Affichage des liens sur le profil
      - Ajout de la colonne lien dans la BD 
+
+
 
 
 ---

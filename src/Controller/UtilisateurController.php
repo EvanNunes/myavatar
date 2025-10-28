@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Utilisateur;
 use App\Form\ProfilType;
 use App\Form\UtilisateurType;
+use App\Repository\UtilisateurRepository;
 use App\Service\Interface\FlashMessageHelperInterface;
 use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -80,7 +81,7 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/avatar/{hash}', name: 'get_avatar', methods: ['GET', 'POST'])]
-    public function getAvatar(UtilisateurManagerInterface $utilisateurManager, string $hash) : Response {
+    public function getAvatar(UtilisateurManagerInterface $utilisateurManager, string $hash, UtilisateurRepository $utilisateurRepository) : Response {
         $file = $this->appKernel->getProjectDir();
 
         $mailHashConnectee = '';
@@ -90,7 +91,8 @@ final class UtilisateurController extends AbstractController
             $mailHashConnectee = $utilisateur->getMailHash();
         }
         $photoProfil = $utilisateurManager->getAvatar($hash);
-        if ($photoProfil && $mailHashConnectee === $hash){
+        $user = $utilisateurRepository->findOneBy(['mailHash' => $hash]);
+        if ($photoProfil && $user != null && !$user->isMasquer()){
             $file = $file . "/var/utilisateurs_avatar/uploads/" . $photoProfil;
         }else if($utilisateurManager->getAvatar($hash) == null && $mailHashConnectee === $hash && $utilisateur->getPhotoProfil() != null  ){
             $file = $file . "/var/utilisateurs_avatar/uploads/" . $utilisateur->getPhotoProfil();

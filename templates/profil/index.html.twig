@@ -42,7 +42,9 @@
 
                                         <div class="text-end profile-actions">
                                             <div class="d-flex gap-2">
-                                                <button class="btn btn-outline-primary">Partager</button>
+                                                <a href="{{ path('get_avatar', { hash: utilisateur.mailHash }) }}" target="_blank" class="btn btn-outline-primary">
+                                                    Partager
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
