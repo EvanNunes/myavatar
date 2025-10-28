@@ -82,11 +82,14 @@ class UtilisateurManager implements UtilisateurManagerInterface
     public function processModifyMail(Utilisateur $utilisateur, string $newMail) : void {
         $utilisateur->setAdresseEmail($newMail);
         $this->chiffrerMail($utilisateur);
-        $path = $this->dossierPhotoProfil . '/' . $utilisateur->getPhotoProfil();
-        $newPath = $this->dossierPhotoProfil . '/' . $utilisateur->getMailHash();
-        $extension = "." . pathinfo($utilisateur->getPhotoProfil(), PATHINFO_EXTENSION);
-        $utilisateur->setPhotoProfil($utilisateur->getMailHash() . $extension);
-        $this->renameProfilPicture($path, $newPath . $extension);
+
+        if ($utilisateur->getPhotoProfil() != null ){
+            $path = $this->dossierPhotoProfil . '/' . $utilisateur->getPhotoProfil();
+            $newPath = $this->dossierPhotoProfil . '/' . $utilisateur->getMailHash();
+            $extension = "." . pathinfo($utilisateur->getPhotoProfil(), PATHINFO_EXTENSION);
+            $utilisateur->setPhotoProfil($utilisateur->getMailHash() . $extension);
+            $this->renameProfilPicture($path, $newPath . $extension);
+        }
     }
 
 

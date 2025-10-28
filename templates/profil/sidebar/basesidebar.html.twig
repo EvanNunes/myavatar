@@ -12,7 +12,7 @@
                 class="d-flex align-items-center text-white text-decoration-none "
         >
             <img
-                    src="{{ asset("img/anonyme.png") }}"
+                    src="{{ path('get_avatar', { hash: utilisateur.mailHash }) }}"
                     alt=""
                     width="32"
                     height="32"

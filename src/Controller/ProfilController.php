@@ -315,6 +315,9 @@ final class ProfilController extends AbstractController
             }
             $manager->persist($utilisateur);
             $manager->flush();
+            $this->addFlash('success', 'Mail modifier avec succès ');
+            return $this->redirectToRoute('profil');
+
         }
         return $this->renderProfil('modifMail', ['form' => $form]) ;
     }

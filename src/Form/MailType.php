@@ -26,6 +26,13 @@ class MailType extends AbstractType
                     new Email([
                         "message" => "L’adresse email '{{ value }}' n’est pas valide."
                     ])
+                ],
+                "attr" => [
+                    'class' => 'form-control',
+                    'readonly' => true,
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
                 ]
             ])
             ->add('newAdresseEmail', TextType::class, [
@@ -36,9 +43,19 @@ class MailType extends AbstractType
                     new Email([
                         "message" => "L’adresse email '{{ value }}' n’est pas valide."
                     ])
+                ],
+                "attr" => [
+                    'class' => 'form-control',
+                ],
+                "label_attr" => [
+                    'class' => 'form-label',
                 ]
             ])
-            ->add('submit', SubmitType::class)
+            ->add('Modifier', SubmitType::class, [
+                "attr" => [
+                    'class' => 'form-control btn form-control btn-outline-primary mt-3',
+                ]
+            ])
         ;
     }
 

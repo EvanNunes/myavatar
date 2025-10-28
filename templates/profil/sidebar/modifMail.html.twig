@@ -26,12 +26,7 @@
             {{ form_label(form.newAdresseEmail, 'Nouvelle adresse mail') }}
 		    {{ form_widget(form.newAdresseEmail, {'class': "form-control", 'id': "exampleFormControlInput1", 'attr' : {"placeholder": "newpatate@exemple.fr"}}) }}
         </div>
-        {{ form_widget(form.submit) }}
-        <div class="mb-3">
-            <div class="btn form-control btn-outline-primary">
-                <a class="nav-link " aria-disabled="true" href={{ path('add_link') }} >Modifier</a> // faut changer la route
-            </div>
-        </div>
+        {{ form_widget(form.Modifier) }}
         {{ form_rest(form) }}
         {{ form_end(form) }}
     </li>
