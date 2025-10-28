@@ -10,13 +10,17 @@ use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
 use App\Repository\UtilisateurRepository;
 use App\Repository\VerifiedAccountRepository;
+use App\Repository\VerifiedSiteRepository;
 use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use http\Client\Curl\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_USER')]
 final class ProfilController extends AbstractController
 {
 
@@ -103,7 +107,7 @@ final class ProfilController extends AbstractController
             return $this->redirectToRoute('link');
         }
 
-        return $this->renderProfil('addliens');
+        return $this->renderProfil('addLiens');
     }
 
     #[Route('/profil/link/{ancienNom}/modify', name: 'modif_link', methods: ['GET', 'POST'])]
@@ -148,14 +152,14 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profil/verified-accounts', name: 'verified_accounts')]
-    public function verifiedaccounts(): Response
+    public function verifiedAccounts(): Response
     {
 
-        return $this->renderProfil('compteverifier') ;
+        return $this->renderProfil('compteVerifier') ;
 
     }
     #[Route('/profil/verified-accounts/{nom}/add', name: 'add_verified_accounts', methods: ['GET', 'POST'])]
-    public function addverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function addVerifiedAccount(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
     {
         $user = $this->getUser();
         $existing = $accountRepository->getAccountParUserEtSite($user, $verifiedSite);
@@ -193,7 +197,7 @@ final class ProfilController extends AbstractController
 
 
     #[Route('/profil/verified-accounts/{nom}/remove', name: 'remove_verified_accounts')]
-    public function removeverifiedaccounts(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
+    public function removeVerifiedAccount(?VerifiedSite $verifiedSite, Request $request, EntityManagerInterface $manager, VerifiedAccountRepository $accountRepository): Response
     {
 
         $user = $this->getUser();
@@ -209,7 +213,7 @@ final class ProfilController extends AbstractController
             $this->addFlash('error', "Le compte n'a pas pu être retiré ");
         }
 
-        return $this->renderProfil('compteverifier') ;
+        return $this->renderProfil('compteVerifier') ;
 
 
     }
@@ -260,7 +264,7 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profil/interests/delete/{nom}', name: 'delete_interests')]
-    public function delete_interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository, ?Interets $interet): Response
+    public function remove_interests(Request $request, EntityManagerInterface $manager, InteretsRepository $interetsRepository, ?Interets $interet): Response
     {
         $user = $this->getUser();
         $interets = $user->getInterets();
@@ -291,19 +295,19 @@ final class ProfilController extends AbstractController
 
     #[Route('/profil/settings/mail', name: 'modifmail')]
     public function modifMail(
-        Request $request, 
+        Request $request,
         UtilisateurManagerInterface $utilisateurManager,
         EntityManagerInterface $manager,
         UtilisateurRepository $utilisateurRepository
     ): Response{
 
         $utilisateur = $this->getUser();
-        
+
         $form = $this->createForm(MailType::class, $utilisateur, [
             'method' => 'POST',
             'action' => $this->generateUrl('modifmail'),
         ]);
-        
+
         $mail = $utilisateur->getAdresseEmail();
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
