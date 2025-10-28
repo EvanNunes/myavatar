@@ -5,8 +5,10 @@ namespace App\Controller;
 use App\Entity\Interets;
 use App\Entity\VerifiedAccount;
 use App\Entity\VerifiedSite;
+use App\Form\MailType;
 use App\Form\ProfilType;
 use App\Repository\InteretsRepository;
+use App\Repository\UtilisateurRepository;
 use App\Repository\VerifiedAccountRepository;
 use App\Service\Interface\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -288,9 +290,33 @@ final class ProfilController extends AbstractController
     }
 
     #[Route('/profil/settings/mail', name: 'modifmail')]
-    public function modifMail(): Response
-    {
-        return $this->renderProfil('modifMail') ;
+    public function modifMail(
+        Request $request, 
+        UtilisateurManagerInterface $utilisateurManager,
+        EntityManagerInterface $manager,
+        UtilisateurRepository $utilisateurRepository
+    ): Response{
+
+        $utilisateur = $this->getUser();
+        
+        $form = $this->createForm(MailType::class, $utilisateur, [
+            'method' => 'POST',
+            'action' => $this->generateUrl('modifmail'),
+        ]);
+        
+        $mail = $utilisateur->getAdresseEmail();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $newMail = $form->get('newAdresseEmail')->getData();
+            if($newMail ==  $mail || $utilisateurRepository->findOneBy(['adresseEmail' => $mail]) == null) {
+                $utilisateur->setAdresseEmail($mail);
+            }else{
+                $utilisateurManager->processModifyMail($utilisateur, $newMail);
+            }
+            $manager->persist($utilisateur);
+            $manager->flush();
+        }
+        return $this->renderProfil('modifMail', ['form' => $form]) ;
     }
     #[Route('/profil/settings/password', name: 'modifpassword')]
     public function modifPassword(): Response
