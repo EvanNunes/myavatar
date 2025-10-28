@@ -25,9 +25,16 @@ class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Chiffre le mot de passe puis l'affecte au champ correspondant dans la classe de l'utilisateur
      */
-    private function chiffrerMotDePasse(Utilisateur $utilisateur, ?string $plainPassword) : void {
+    public function chiffrerMotDePasse(Utilisateur $utilisateur, ?string $plainPassword) : void {
         $hashed = $this->passwordHasher->hashPassword($utilisateur, $plainPassword);
         $utilisateur->setPassword($hashed);
+    }
+
+    public function isSamePassword(Utilisateur $utilisateur, $passwordToCheck) : bool {
+        if($this->passwordHasher->isPasswordValid($utilisateur, $passwordToCheck)){
+            return true;
+        }
+        return false;
     }
 
     /**

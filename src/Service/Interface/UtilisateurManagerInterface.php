@@ -16,6 +16,10 @@ interface UtilisateurManagerInterface
 
     public function sauvegarderPhotoProfil(Utilisateur $utilisateur, ?UploadedFile $fichierPhotoProfil) : void;
 
+    public function chiffrerMotDePasse(Utilisateur $utilisateur, ?string $plainPassword) : void;
+
+    public function isSamePassword(Utilisateur $utilisateur, $passwordToCheck) : bool;
+    
     public function loginExists(string $login): bool;
 
     public function emailExists(string $email): bool;
