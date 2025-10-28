@@ -10,10 +10,10 @@ Un mini manuel d’utilisation : comment utiliser l’application, comment accé
 
 Sur la page d'accueil du site, vous avez accès en haut à droite à **l'inscription** et à la **connexion.**
 
-Pour l'inscription, vous devez renseigner tout les champs sauf la photo qui est optionnelle ensuite vous serez rediriger
+Pour l'inscription, vous devez renseigner tout les champs sauf la photo qui est optionnelle ensuite vous serez redirigé
 sur la connexion.
 
-Entrez le mail et le mot de passe et vous serez rediriger sur votre profil.
+Entrez le mail et le mot de passe et vous serez redirigé sur votre profil.
 
 Une fois connecté, vous avez la possibilité de vous déconnecter en haut à droite.
 
@@ -35,7 +35,7 @@ Sur la nav bar à gauche, l'utilisateur peut :
 ```shell
 php bin/console remove:user [login]
 ```
- Permet de supprmier un utilisateur (et sa photo de profil) à partir de son login, il n'y a pas d'option pour cette commande.
+ Permet de supprimer un utilisateur (et sa photo de profil) à partir de son login, il n'y a pas d'option pour cette commande.
 
 
 ```shell
@@ -43,7 +43,7 @@ php bin/console add:user
 ```
 Ajoute un utilisateur avec son login, mot de passe, adresse mail, et rôle.
 
-Il est possible d'exécuter la commande avec certains paramêtres manquants, voir tous, car elle vérifie pour chacun s'il est vide, et si oui, demande à l'utilisateur d'entrer / choisir une valeur. Pour les paramêtres uniques comme le login et le mail, la commande vérifie qu'il n'existe pas déjà dans la bd. Il n'y a pas d'option pour cette commande.
+Il est possible d'exécuter la commande avec certains paramètres manquants, voir tous, car elle vérifie pour chacun s'il est vide, et si oui, demande à l'utilisateur d'entrer / choisir une valeur. Pour les paramètres uniques comme le login et le mail, la commande vérifie qu'il n'existe pas déjà dans la bd. Il n'y a pas d'option pour cette commande.
 
 
 ### Utilisateurs : 
