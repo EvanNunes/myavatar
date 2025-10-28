@@ -77,6 +77,8 @@ final class ProfilController extends AbstractController
             $utilisateurManager->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
             $entityManager->persist($utilisateur);
             $entityManager->flush();
+            $this->addFlash('success', 'Profil mit à jours');
+            return $this->redirectToRoute('profil');
 
         }
 

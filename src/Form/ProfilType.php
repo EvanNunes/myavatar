@@ -7,6 +7,7 @@ use App\Entity\Utilisateur;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ButtonType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\RadioType;
@@ -56,7 +57,7 @@ class ProfilType extends AbstractType
                 ]
             ])
             ->add('lieu', TextType::class, [
-                "require" => false ,
+                "required" => false ,
                 "attr" => [
                     'class' => 'form-control',
                 ],
@@ -64,16 +65,19 @@ class ProfilType extends AbstractType
                     'class' => 'form-label',
                 ]
             ])
-            ->add('supprimerImage', ChoiceType::class, [
-                "mapped" => false,
-                "choices" => [
-                    'Oui' => true,
-                    'Non' => false,
+            ->add('supprimerImage', CheckboxType::class, [
+                'label' => 'Supprimer l’image',
+                'required' => false,
+                'mapped' => false,
+                'data' => false,
+                'attr' => [
+                    'class' => 'form-check-input', // utile pour Bootstrap
+                    'role' => 'switch', // active le style "switch" avec Bootstrap 5+
                 ],
-                "expanded" => true,
-                "multiple" => false,
-                "data" => false
-            ])
+                'label_attr' => [
+                    'class' => 'form-check-label',
+
+                ]])
             ->add('submit', SubmitType::class, [
                 "attr" => [
                     'class' => 'form-control btn form-control btn-outline-primary mt-3',

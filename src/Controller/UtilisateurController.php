@@ -92,12 +92,11 @@ final class UtilisateurController extends AbstractController
         $photoProfil = $utilisateurManager->getAvatar($hash);
         if ($photoProfil && $mailHashConnectee === $hash){
             $file = $file . "/var/utilisateurs_avatar/uploads/" . $photoProfil;
-        }else if($utilisateurManager->getAvatar($hash) == null && $mailHashConnectee === $hash){
+        }else if($utilisateurManager->getAvatar($hash) == null && $mailHashConnectee === $hash && $utilisateur->getPhotoProfil() != null  ){
             $file = $file . "/var/utilisateurs_avatar/uploads/" . $utilisateur->getPhotoProfil();
         }else{
             $file = "img/anonyme.png";
         }
-
         if (!file_exists($file)) {
             $file = "img/anonyme.png";
         }
