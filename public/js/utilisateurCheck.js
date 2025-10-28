@@ -1,12 +1,19 @@
 function checkDataUtilisateur(fieldId, feedbackId, url, messageIfExists) {
     const field = document.getElementById(fieldId);
     const feedback = document.getElementById(feedbackId);
+    const valeurInitiale = field.dataset.initialValue || null;
     field.addEventListener('input', async function () {
         const response = await fetch(url, {
             method: "POST",
             headers: {"Content-Type": "application/x-www-form-urlencoded"},
             body: "value=" + encodeURIComponent(field.value)
         });
+
+        if (valeurInitiale !== null && field.value === valeurInitiale) {
+            feedback.textContent = "";
+            field.classList.remove("is-invalid", "is-valid");
+            return;
+        }
 
         const data = await response.json();
 
