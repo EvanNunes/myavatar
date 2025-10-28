@@ -86,7 +86,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $newPath = $this->dossierPhotoProfil . '/' . $utilisateur->getMailHash();
         $extension = "." . pathinfo($utilisateur->getPhotoProfil(), PATHINFO_EXTENSION);
         $utilisateur->setPhotoProfil($utilisateur->getMailHash() . $extension);
-        $this->renameProfilPicture($path, $newPath);
+        $this->renameProfilPicture($path, $newPath . $extension);
     }
 
 
