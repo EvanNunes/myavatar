@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-#[AsEventListener(event: KernelEvents::REQUEST, priority: 1000)]
+//#[AsEventListener(event: KernelEvents::REQUEST, priority: 1000)]
 class MaintenanceListener
 {
     public function __construct(
