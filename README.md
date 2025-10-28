@@ -22,13 +22,13 @@ Sur la nav bar à gauche, l'utilisateur peut :
 - A propos : modifier ses informations (nom prenom, à propos, lieu et la photo)
 - Liens : Ajouter des liens comme le PortFolio
 - Compte Vérifiers : Ajouter des Compte Vérifiers comme LinkedIn, YouTube ... 
-- Intérets : Ce qu'on aime dans la vie
+- Intérêts : Ce qu'on aime dans la vie
 - Paramètres : 
   - Modification de l'adresse mail 
   - Modification du Mot de Passe
   - masquer le profil
   - Supprimer le profil
-- Interface Admin permettant de visualliser les comptes et de supprimer des comtpes 
+- Interface Admin permettant de visualiser les comptes et de supprimer des comtpes 
 
 ### Fonctionnement des commandes:
 
