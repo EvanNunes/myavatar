@@ -7,6 +7,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use App\Service\Interface\UtilisateurManagerInterface;
+use Symfony\Component\Filesystem\Filesystem;
 
 class UtilisateurManager implements UtilisateurManagerInterface
 {
@@ -15,6 +16,8 @@ class UtilisateurManager implements UtilisateurManagerInterface
         #[Autowire('%dossier_photo_profil%')] private string $dossierPhotoProfil,
         private UserPasswordHasherInterface $passwordHasher,
         private EntityManagerInterface $entityManager,
+        private Filesystem $fileSystem
+
         //Injection du paramètre dossier_photo_profil
         //Injection du service UserPasswordHasherInterface
     ){}
@@ -39,6 +42,10 @@ class UtilisateurManager implements UtilisateurManagerInterface
             //On la déplace vers son dossier de destination
             //On met à jour l'attribut "nomPhotoProfil" de l'utilisateur
         }
+    }
+
+    private function renameProfilPicture(string $path, string $newPath) : void {
+        $this->fileSystem->rename($path, $newPath);
     }
 
     private function chiffrerMail(Utilisateur $utilisateur) : void{
@@ -70,6 +77,16 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $this->chiffrerMail($utilisateur);
         $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
         $this->initialiserMasquer($utilisateur);
+    }
+
+    public function processModifyMail(Utilisateur $utilisateur, string $newMail) : void {
+        $utilisateur->setAdresseEmail($newMail);
+        $this->chiffrerMail($utilisateur);
+        $path = $this->dossierPhotoProfil . '/' . $utilisateur->getPhotoProfil();
+        $newPath = $this->dossierPhotoProfil . '/' . $utilisateur->getMailHash();
+        $extension = "." . pathinfo($utilisateur->getPhotoProfil(), PATHINFO_EXTENSION);
+        $utilisateur->setPhotoProfil($utilisateur->getMailHash() . $extension);
+        $this->renameProfilPicture($path, $newPath);
     }
 
 
